@@ -650,6 +650,32 @@ button.dfin{cursor:zoom-in}
 @media(max-width:640px){.sb .srch{display:block}}
 @media(prefers-reduced-motion:reduce){.wtile,.sb{transition:none}}
 
+/* ===== แถบเมนูซ้ายแบบติดหน้าเว็บ (จอกว้าง 1100px ขึ้นไป) =====
+   เมนูอยู่คู่กับหน้าเว็บตลอด ไม่ทับเนื้อหา — กด ✕ เพื่อซ่อน กด "สวัสดิการทั้งหมด" เพื่อแสดงอีกครั้ง
+   จอแคบกว่านี้ใช้แถบเลื่อนเหมือนเดิม (ถ้าเปลี่ยนเลข 1100 ให้แก้ DOCK ใน js/app.js ด้วย) */
+@media screen and (min-width:1100px){
+  .layout{display:flex;align-items:flex-start}
+  .main{flex:1;min-width:0}
+  .sb{position:sticky;top:0;width:320px;flex:none;transform:none;transition:none;box-shadow:none;border-right:1px solid var(--line);z-index:10}
+  body.sbhide .sb{display:none}
+  .scrim.show{display:none}
+  .band{scroll-margin-top:100px}
+}
+/* จอโน้ตบุ๊ก: พื้นที่หน้าเว็บแคบลงเพราะมีเมนูซ้าย จึงจัดคอลัมน์ใหม่ */
+@media screen and (min-width:1100px) and (max-width:1500px){
+  body:not(.sbhide) .tin,body:not(.sbhide) .tnav{padding-left:18px;padding-right:18px}
+  body:not(.sbhide) .tnav{gap:14px}
+  body:not(.sbhide) .tl,body:not(.sbhide) .tr{flex-wrap:nowrap;gap:0}
+  body:not(.sbhide) .tlink{padding:8px 11px;font-size:14px}
+  body:not(.sbhide) .wfcal{grid-template-columns:minmax(0,1fr)}
+  body:not(.sbhide) .wfcal .side2{position:static;max-width:560px;width:100%;justify-self:center}
+}
+@media screen and (min-width:1100px) and (max-width:1240px){
+  body:not(.sbhide) .tlink{padding:8px 7px;font-size:13px}
+  body:not(.sbhide) .tdept{display:none}
+  body:not(.sbhide) .dcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* ===== ตอนพิมพ์: เหลือเฉพาะใบเบิก ===== */
 @media print{
  @page{size:A4;margin:0}

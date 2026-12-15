@@ -226,16 +226,20 @@ $('#mView').addEventListener('click', e => { if (e.target === $('#mView')) { hid
 /* ---------- เมนูสวัสดิการทั้งหมด (แถบเลื่อนจากซ้าย) ---------- */
 function openSb() { $('#sb').classList.add('open'); $('#scrim').classList.add('show'); document.body.classList.add('noscroll'); }
 function closeSb() { $('#sb').classList.remove('open'); $('#scrim').classList.remove('show'); document.body.classList.remove('noscroll'); }
-$('#hamb').onclick = openSb; $('#allBtn').onclick = openSb; $('#sbClose').onclick = closeSb;
+$('#hamb').onclick = openSb;
 $('#scrim').onclick = closeSb;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSb(); });
 
-/* เปิดเมนูซ้ายให้อัตโนมัติเมื่อเข้าเว็บ (ครั้งแรกที่เปิดหรือรีเฟรชหน้า)
- *   MENU_AUTO_OPEN  = false  → ไม่ต้องเปิดเมนูให้อัตโนมัติ
- *   MENU_AUTO_MIN_W = ความกว้างจอขั้นต่ำ (พิกเซล) จอเล็กกว่านี้ เช่น มือถือ จะไม่เปิดให้ เพราะเมนูจะบังเกือบเต็มจอ */
-const MENU_AUTO_OPEN = true;
-const MENU_AUTO_MIN_W = 901;
-function autoOpenSb() { if (MENU_AUTO_OPEN && window.innerWidth >= MENU_AUTO_MIN_W) openSb(); }
+/* จอคอมพิวเตอร์ (กว้าง 1100 พิกเซลขึ้นไป): เมนูแสดงคู่กับหน้าเว็บด้านซ้ายตลอด (ดู "แถบเมนูซ้ายแบบติดหน้าเว็บ" ใน css/style.css)
+ * จอเล็กกว่านั้น: เมนูเป็นแถบเลื่อน เปิดจากปุ่ม ☰ หรือ "สวัสดิการทั้งหมด" */
+const DOCK = window.matchMedia('(min-width:1100px)');   // ต้องตรงกับค่าใน css/style.css
+function showDock(on) {
+  document.body.classList.toggle('sbhide', !on);
+  window.dispatchEvent(new Event('resize'));   // ให้แถบประชาสัมพันธ์คำนวณความกว้างใหม่
+}
+DOCK.addEventListener('change', closeSb);
+$('#sbClose').onclick = () => DOCK.matches ? showDock(false) : closeSb();
+$('#allBtn').onclick = () => DOCK.matches ? showDock(document.body.classList.contains('sbhide')) : openSb();
 
 /* ---------- เมนูด้านบน: ไฮไลต์หน้าที่เปิดอยู่ ---------- */
 function renderTop() {
@@ -534,7 +538,10 @@ function renderTiles() {
   }).join('');
 }
 renderTiles();
-$('#heroAll').onclick = openSb;
+$('#heroAll').onclick = () => {   // จอคอมฯ มีเมนูซ้ายอยู่แล้ว จึงเลื่อนลงไปที่การ์ด "สวัสดิการของเรา"
+  if (!DOCK.matches) { openSb(); return; }
+  $('#wfTiles').closest('.band').scrollIntoView({ behavior: reduceMotionG() ? 'auto' : 'smooth', block: 'start' });
+};
 
 /* ---------- โหลดข้อมูล ---------- */
 function renderAll() { renderBanner(); renderPR(); renderCal(); renderEv(); }
@@ -645,5 +652,5 @@ $('#docSave').onclick = async () => {
 
 
 /* ---------- เริ่มทำงาน ---------- */
-function startApp() { try { setAdmin(ADMIN); go('home'); autoOpenSb(); } catch (e) { showErr('เริ่มระบบ', e); } }
+function startApp() { try { setAdmin(ADMIN); go('home'); } catch (e) { showErr('เริ่มระบบ', e); } }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startApp); else startApp();
