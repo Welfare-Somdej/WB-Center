@@ -228,6 +228,14 @@ function openSb() { $('#sb').classList.add('open'); $('#scrim').classList.add('s
 function closeSb() { $('#sb').classList.remove('open'); $('#scrim').classList.remove('show'); document.body.classList.remove('noscroll'); }
 $('#hamb').onclick = openSb; $('#allBtn').onclick = openSb; $('#sbClose').onclick = closeSb;
 $('#scrim').onclick = closeSb;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSb(); });
+
+/* เปิดเมนูซ้ายให้อัตโนมัติเมื่อเข้าเว็บ (ครั้งแรกที่เปิดหรือรีเฟรชหน้า)
+ *   MENU_AUTO_OPEN  = false  → ไม่ต้องเปิดเมนูให้อัตโนมัติ
+ *   MENU_AUTO_MIN_W = ความกว้างจอขั้นต่ำ (พิกเซล) จอเล็กกว่านี้ เช่น มือถือ จะไม่เปิดให้ เพราะเมนูจะบังเกือบเต็มจอ */
+const MENU_AUTO_OPEN = true;
+const MENU_AUTO_MIN_W = 901;
+function autoOpenSb() { if (MENU_AUTO_OPEN && window.innerWidth >= MENU_AUTO_MIN_W) openSb(); }
 
 /* ---------- เมนูด้านบน: ไฮไลต์หน้าที่เปิดอยู่ ---------- */
 function renderTop() {
@@ -637,5 +645,5 @@ $('#docSave').onclick = async () => {
 
 
 /* ---------- เริ่มทำงาน ---------- */
-function startApp() { try { setAdmin(ADMIN); go('home'); } catch (e) { showErr('เริ่มระบบ', e); } }
+function startApp() { try { setAdmin(ADMIN); go('home'); autoOpenSb(); } catch (e) { showErr('เริ่มระบบ', e); } }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startApp); else startApp();
