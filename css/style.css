@@ -676,6 +676,11 @@ button.dfin{cursor:zoom-in}
   body:not(.sbhide) .dcards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+/* ===== ไฟล์แบบฟอร์มในข้อความแนะนำ (ปุ่ม ดู/พิมพ์ + ดาวน์โหลด, หมายเหตุ) ===== */
+.dinfo .dfbtn{display:flex;gap:8px;flex:none}
+.dinfo .dtip{margin:8px 0 0;background:var(--mintsoft);border:1px solid var(--mint);color:#173f33;border-radius:10px;padding:8px 12px;font-size:14.5px;font-weight:500}
+@media(max-width:640px){.dinfo .dfbtn{margin-left:48px;flex-wrap:wrap}.dinfo .dfbtn .btn{margin-left:0}}
+
 /* ===== ตอนพิมพ์: เหลือเฉพาะใบเบิก ===== */
 @media print{
  @page{size:A4;margin:0}

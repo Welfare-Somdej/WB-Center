@@ -19,7 +19,13 @@ const MENUS = [
       { t: 'ใบเสร็จรับเงิน', note: '(ฉบับจริงเท่านั้น)', warn: 'หากสูญหายต้องแจ้งความ' },
       { t: 'ใบประกาศอัตราค่าธรรมเนียม', note: 'ขอได้ที่ทางโรงเรียน - มหาวิทยาลัย (ฉบับสำเนา)' }
     ] } } },
-  { id: 'med',  t: 'สวัสดิการค่ารักษาพยาบาล', i: 'med', sub: ['เปิดสิทธิรักษาพยาบาล', 'ระเบียบ', 'แบบฟอร์มเบิกค่ารักษาพยาบาล', 'คำแนะนำ'] },
+  { id: 'med',  t: 'สวัสดิการค่ารักษาพยาบาล', i: 'med', sub: ['เปิดสิทธิรักษาพยาบาล', 'ระเบียบ', 'แบบฟอร์มเบิกค่ารักษาพยาบาล', 'คำแนะนำ'],
+    /* file = ไฟล์แบบฟอร์มในโฟลเดอร์ forms บน GitHub (มีปุ่ม ดู/พิมพ์ และ ดาวน์โหลด)   dl = ชื่อไฟล์ตอนดาวน์โหลด   tip = หมายเหตุ (กรอบสีเขียว) */
+    info: { 2: { h: 'แบบฟอร์มเบิกค่ารักษาพยาบาล — ดาวน์โหลดและพิมพ์', items: [
+      { t: 'ไฟล์ที่ 1 : สำหรับบุคลากรภายในโรงพยาบาลสมเด็จฯ ณ ศรีราชา', note: 'แบบคำขอการมีสิทธิรับเงินค่ารักษาพยาบาล (FM-HRM-037/02)', file: 'forms/FM-HRM-037-02.pdf', dl: 'แบบฟอร์มเบิกค่ารักษาพยาบาล_บุคลากรภายใน_FM-HRM-037-02.pdf' },
+      { t: 'ไฟล์ที่ 2 : สำหรับบุคลากรเกษียณ', note: 'แบบคำขอการมีสิทธิรับเงินค่ารักษาพยาบาล ของสภากาชาดไทย (เจ้าหน้าที่บำนาญ)', file: 'forms/medical-claim-retiree.pdf', dl: 'แบบฟอร์มเบิกค่ารักษาพยาบาล_บุคลากรเกษียณ.pdf',
+        tip: 'หมายเหตุ : สามารถฝากส่งเอกสารได้ที่ งานสวัสดิการและสิทธิประโยชน์ ชั้น 4 อาคารอนุสรณ์ ๑๐๐ ปี ในวันและเวลาราชการ' }
+    ] } } },
   { id: 'dis',  t: 'เงินช่วยเหลือภัยพิบัติ', i: 'storm', sub: ['ระเบียบ', 'ตัวอย่าง', 'ใบสำคัญรับเงิน', 'ใบสำคัญจ่ายเงิน'] },
   { id: 'fam',  t: 'เงินช่วยครอบครัวเจ้าหน้าที่ถึงแก่กรรม', i: 'heart', sub: ['ระเบียบ', 'ตัวอย่าง', 'ใบสำคัญรับเงิน', 'ใบสำคัญจ่ายเงิน'] },
   { id: 'ghb',  t: 'หนังสือรับรอง ธอส.', i: 'house', sub: ['ลิงก์'] },
@@ -511,8 +517,11 @@ function playHero() {
 
 /* ---------- ค้นหาสวัสดิการ (ค้นจากชื่อเอกสารทุกเมนู + ชื่อเมนู) ---------- */
 let DOCIDX = null;
+/* แบบฟอร์มที่เก็บในโฟลเดอร์ forms (จาก info ใน MENUS) ให้ค้นหาเจอด้วย */
+const STATIC_DOCS = MENUS.filter(m => m.info).flatMap(m => Object.entries(m.info).flatMap(([s, inf]) => inf.items.filter(x => x.file)
+  .map(x => ({ id: 'static:' + x.file, key: m.id + ':' + s, name: x.t + ' — ' + (x.note || ''), type: 'PDF', link: x.file, fileId: '' }))));
 $('#fs').innerHTML += MENUS.filter(m => m.t && !m.act && m.id !== 'home').map(m => `<option value="${m.id}">${esc(m.t)}</option>`).join('');
-async function loadDocIndex() { if (DOCIDX && !window.__docDirty) return; window.__docDirty = false; try { DOCIDX = await serverQuiet('getAllDocs'); } catch (err) { DOCIDX = []; } doFind(); }
+async function loadDocIndex() { if (DOCIDX && !window.__docDirty) return; window.__docDirty = false; try { DOCIDX = await serverQuiet('getAllDocs'); } catch (err) { DOCIDX = []; } DOCIDX = DOCIDX.concat(STATIC_DOCS); doFind(); }
 function doFind() {
   const q = $('#fq').value.trim(), cat = $('#fs').value, box = $('#fres');
   if (!q && !cat) { box.innerHTML = ''; return; }
@@ -592,7 +601,8 @@ function renderDocs() {
   const info = MENU.info && SIDX !== null ? MENU.info[SIDX] : null;
   $('#docInfo').hidden = !info;
   $('#docInfo').innerHTML = info ? `<div class="card dinfo"><h2>${esc(info.h || '')}</h2><ol>${info.items.map((x, n) =>
-    `<li><span class="dn">${n + 1}</span><div class="dt"><b>${esc(x.t)}</b>${x.note ? ` <span>${esc(x.note)}</span>` : ''}${x.warn ? `<em>${esc(x.warn)}</em>` : ''}</div>`
+    `<li><span class="dn">${n + 1}</span><div class="dt"><b>${esc(x.t)}</b>${x.note ? ` <span>${esc(x.note)}</span>` : ''}${x.warn ? `<em>${esc(x.warn)}</em>` : ''}${x.tip ? `<p class="dtip">${esc(x.tip)}</p>` : ''}</div>`
+    + (x.file ? `<span class="dfbtn"><a class="btn sm" href="${esc(x.file)}" target="_blank" rel="noopener">ดู / พิมพ์</a><a class="btn sm pri" href="${esc(x.file)}" download="${esc(x.dl || '')}">ดาวน์โหลด</a></span>` : '')
     + (x.go ? `<button class="btn sm pri" data-go="${esc(x.go[0])}"${x.go[1] !== undefined ? ` data-sub="${x.go[1]}"` : ''}>${esc(x.btn || 'ไปที่หน้า')} →</button>` : '') + '</li>').join('')}</ol></div>` : '';
   /* หน้าที่มีข้อความแนะนำ: ซ่อนส่วนไฟล์เมื่อยังไม่มีไฟล์ (ผู้ดูแลยังเห็นเพื่อเพิ่มไฟล์ได้) */
   const hideFiles = !!info && !ADMIN && !loading && !DOCS.length;

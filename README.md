@@ -9,6 +9,7 @@ index.html            หน้าเว็บทั้งหมด (หน้�
 css/style.css         หน้าตาทั้งระบบ + รูปแบบใบเบิกตอนพิมพ์
 css/font.css          ฟอนต์ที่ฝังไว้ (ไม่ต้องแก้)
 css/banner.css        รูปแบนเนอร์เริ่มต้นและโลโก้ (ไม่ต้องแก้)
+forms/                ไฟล์แบบฟอร์ม PDF ให้ดาวน์โหลด (กำหนดใน info ของ MENUS ใน js/app.js)
 img/share.jpg         รูปตัวอย่างตอนส่งลิงก์ (1200 × 630) — ต้องใส่ลิงก์เว็บจริงที่ og:image ใน index.html
 img/favicon.svg,.png  ไอคอนบนแท็บเบราว์เซอร์
 js/config.js          ★ ลิงก์ API (Web app URL) — ตั้งค่าที่นี่
