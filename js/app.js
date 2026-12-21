@@ -327,13 +327,13 @@ function renderPR() {
   if (PR_LOOP) { prJump(prSetW()); requestAnimationFrame(() => prJump(prSetW())); prDots(); }
   tr.addEventListener('scroll', () => { clearTimeout(prScrollT); prScrollT = setTimeout(prNormalize, 120); prDots(); }, { passive: true });
   const pause = on => { slidePaused = on; car && car.classList.toggle('paused', on); };
-  tr.addEventListener('mouseenter', () => pause(true)); tr.addEventListener('mouseleave', () => pause(false));
-  tr.addEventListener('focusin', () => pause(true)); tr.addEventListener('focusout', () => pause(false));
+  tr.addEventListener('mouseover', e => { if (e.target.closest('.pcard')) pause(true); }); tr.addEventListener('mouseleave', () => pause(false));
+  window.addEventListener('blur', () => pause(false));
   tr.addEventListener('touchstart', () => pause(true), { passive: true }); tr.addEventListener('touchend', () => setTimeout(() => pause(false), 2500));
   if (!reduceMotion()) slideTimer = setInterval(() => { if (!slidePaused && !document.hidden && !$('#mView').classList.contains('show')) moveTrack(1, true); }, PR_AUTO_MS);
   else car && car.classList.add('paused');
 }
-var PR_AUTO_MS = 4500;          // เลื่อนอัตโนมัติทุก ๆ กี่มิลลิวินาที
+var PR_AUTO_MS = 4000;          // เลื่อนอัตโนมัติทุก ๆ กี่มิลลิวินาที (หยุดเฉพาะตอนชี้เมาส์ค้างบนการ์ด / แตะบนมือถือ)
 var PR_N = 0, PR_LOOP = false, prScrollT = null;
 const prStep = () => { const tr = $('#prTrack'), c = tr && tr.querySelector('.pcard'); return c ? c.offsetWidth + parseFloat(getComputedStyle(tr).columnGap || 18) : 0; };
 const prSetW = () => PR_N * prStep();

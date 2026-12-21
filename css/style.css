@@ -840,7 +840,7 @@ button.dfin{cursor:zoom-in}
 .pdots button{width:26px;height:8px;border-radius:8px;border:0;padding:0;background:#dfe7e3;cursor:pointer;overflow:hidden;transition:width .35s}
 .pdots button i{display:block;height:100%;width:0;background:var(--gold2,#c9a24f);border-radius:8px}
 .pdots button.on{width:48px}
-.pdots button.on i{animation:prFill 4.5s linear forwards}
+.pdots button.on i{animation:prFill 4s linear forwards}
 .loopc.paused .pdots button.on i{animation-play-state:paused}
 @keyframes prFill{to{width:100%}}
 @media(max-width:1250px){.track.loop>.pcard{flex-basis:calc((100% - 36px)/3)}}
