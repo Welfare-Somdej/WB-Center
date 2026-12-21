@@ -10,7 +10,7 @@ css/style.css         หน้าตาทั้งระบบ + รูปแ�
 css/font.css          ฟอนต์ที่ฝังไว้ (ไม่ต้องแก้)
 css/banner.css        รูปแบนเนอร์เริ่มต้นและโลโก้ (ไม่ต้องแก้)
 forms/                ไฟล์แบบฟอร์ม PDF ให้ดาวน์โหลด (กำหนดใน info ของ MENUS ใน js/app.js)
-img/share.jpg         รูปตัวอย่างตอนส่งลิงก์ (1200 × 630) — ต้องใส่ลิงก์เว็บจริงที่ og:image ใน index.html
+img/share-wb.jpg      รูปตัวอย่างตอนส่งลิงก์ (1200 × 630) — ใส่ลิงก์เว็บเต็มที่ og:image ใน index.html
 img/favicon.svg,.png  ไอคอนบนแท็บเบราว์เซอร์
 js/config.js          ★ ลิงก์ API (Web app URL) — ตั้งค่าที่นี่
 js/api.js             ตัวเชื่อมหน้าเว็บกับ Apps Script
