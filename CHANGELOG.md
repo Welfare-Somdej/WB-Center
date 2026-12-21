@@ -3,6 +3,10 @@
 เลขเวอร์ชัน: เลขหลังจุดเพิ่มเมื่อแก้เล็กน้อย (1.0 → 1.1) เลขหน้าจุดเพิ่มเมื่อเปลี่ยนใหญ่ (1.x → 2.0)
 ทุกเวอร์ชันมีโฟลเดอร์ของตัวเอง เช่น `Version 1.0`, `Version 1.1` ห้ามแก้ไฟล์ในโฟลเดอร์เวอร์ชันเก่า
 
+## Version 2.2 — 21 ธันวาคม 2569
+- แก้รูปตอนส่งลิงก์ไม่ขึ้น: og:image ใช้ลิงก์เต็ม https://welfare-somdej.github.io/WB-Center/img/share-wb.jpg และเพิ่ม og:url, og:site_name (WB-Center), canonical
+- แก้เฉพาะ index.html — Code.gs เปลี่ยนเฉพาะเลขเวอร์ชัน ไม่จำเป็นต้อง Deploy ใหม่
+
 ## Version 2.1 — 21 ธันวาคม 2569
 - รูปตอนส่งลิงก์ใน LINE / Facebook: เปลี่ยนเป็นภาพ Welfare & Benefits (img/share-wb.jpg ขนาด 1200 × 630) แทน img/share.jpg
 - ต้องใส่ลิงก์เว็บเต็มที่ og:image ใน index.html เพื่อให้รูปขึ้นแน่นอนทุกแอป
