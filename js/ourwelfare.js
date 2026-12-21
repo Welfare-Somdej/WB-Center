@@ -1,9 +1,6 @@
 /* =====================================================================
- *  หน้าแรก › สวัสดิการของเรา — การ์ดพลิก (Flip)
- *  ชี้เมาส์ (หรือแตะบนมือถือ) แล้วการ์ดพลิกโชว์รายละเอียดด้านหลัง
- *  แก้ไขรายการได้ที่ OUR_WELFARE ด้านล่าง
- *    e = ภาพ (อีโมจิ)   t = ชื่อการ์ด   d = คำอธิบายด้านหลัง
- *    go = [ [ชื่อปุ่ม, รหัสเมนู], ... ] ปุ่มลัดไปหน้าเมนู (ไม่ใส่ = แสดงเบอร์ติดต่อแทน)
+ *  หน้าแรก › สวัสดิการของเรา — การ์ดแสดงว่ามีสวัสดิการอะไรบ้าง (แสดงอย่างเดียว ไม่ต้องกด)
+ *  แก้ไขรายการได้ที่ OUR_WELFARE ด้านล่าง   e = ภาพ (อีโมจิ)   t = ชื่อการ์ด
  * ===================================================================== */
 try {
 const WF_PHONE = 'โทร 038-320-200 ต่อ 23400';
@@ -14,6 +11,7 @@ const OUR_WELFARE = [
     { e: '🏡', t: 'สวัสดิการสังหาริมทรัพย์', d: 'สอบถามรายละเอียดได้ที่งานสวัสดิการและสิทธิประโยชน์' },
     { e: '📝', t: 'สวัสดิการสินเชื่อ', d: 'สอบถามรายละเอียดได้ที่งานสวัสดิการและสิทธิประโยชน์' },
     { e: '💸', t: 'เงินช่วยเหลือพิเศษต่าง ๆ', go: [['ภัยพิบัติ', 'dis'], ['ครอบครัวถึงแก่กรรม', 'fam'], ['ฌาปนกิจสงเคราะห์', 'cre']] },
+    { e: '👔', t: 'สวัสดิการฯ ชุดปฏิบัติงานประจำปี' },
     { e: '💰', t: 'กองทุนสำรองเลี้ยงชีพ สภากาชาดไทย', d: 'ระเบียบ การเปลี่ยนแปลงกองทุนฯ และผู้รับผลประโยชน์', go: [['ดูเอกสาร', 'pvd']] }
   ] },
   { h: 'ด้านการลา', ic: '🗓️', unit: 'ประเภท', items: [
@@ -30,28 +28,9 @@ function renderOurWelfare() {
   const box = $('#wfTiles'); if (!box) return;
   box.className = 'wfx';
   box.innerHTML = OUR_WELFARE.map((g, gi) => `<div class="wfx-sec"><span>${g.ic}</span><b>${esc(g.h)}</b><em>${g.items.length} ${esc(g.unit)}</em><i></i></div>
-    <div class="wfx-grid">${g.items.map((x, i) => {
-      const back = x.go
-        ? `<span class="wfx-go">${x.go.map(([l, id]) => `<button class="wfx-btn" data-go="${esc(id)}">${esc(l)} →</button>`).join('')}</span>`
-        : `<span class="wfx-tel">📞 ${esc(WF_PHONE)}</span>`;
-      return `<div class="wfx-card" tabindex="0" role="button" aria-label="${esc(x.t)} — แตะเพื่อดูรายละเอียด">
-        <div class="wfx-in">
-          <div class="wfx-f wfx-front"><span class="wfx-ill" style="background:${WF_PAL[(i + gi * 2) % WF_PAL.length]}" aria-hidden="true">${x.e}</span><b>${esc(x.t)}</b></div>
-          <div class="wfx-f wfx-back${x.go && x.go.length > 1 ? ' many' : ''}"><span class="wfx-bi" aria-hidden="true">${x.e}</span><b>${esc(x.t)}</b>${x.d ? `<p>${esc(x.d)}</p>` : ''}${back}</div>
-        </div></div>`;
-    }).join('')}</div>`).join('');
+    <div class="wfx-grid">${g.items.map((x, i) => `<div class="wfx-card wfx-show" style="--i:${i}">
+        <span class="wfx-ill" style="background:${WF_PAL[(i + gi * 2) % WF_PAL.length]}" aria-hidden="true">${x.e}</span><b>${esc(x.t)}</b></div>`
+).join('')}</div>`).join('');
 }
 renderOurWelfare();
-/* มือถือ/แท็บเล็ต (ไม่มีเมาส์): แตะเพื่อพลิก แตะอีกครั้งเพื่อพลิกกลับ */
-$('#wfTiles').addEventListener('click', e => {
-  if (e.target.closest('[data-go]')) return;
-  const c = e.target.closest('.wfx-card'); if (!c) return;
-  const on = !c.classList.contains('flip');
-  document.querySelectorAll('.wfx-card.flip').forEach(x => x.classList.remove('flip'));
-  c.classList.toggle('flip', on);
-});
-$('#wfTiles').addEventListener('keydown', e => {
-  const c = e.target.closest('.wfx-card'); if (!c || e.target !== c) return;
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('flip'); }
-});
 } catch (e) { showErr('สวัสดิการของเรา', e); }

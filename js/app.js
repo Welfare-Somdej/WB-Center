@@ -307,8 +307,12 @@ function renderPR() {
   clearInterval(slideTimer);
   if (!loaded) { box.innerHTML = '<div class="carousel"><div class="track">' + [1, 2, 3, 4].map(() => '<article class="pcard"><div class="ph skel"></div><h3 class="skel" style="height:16px;border-radius:6px"></h3></article>').join('') + '</div></div>'; return; }
   const items = PR.map((p, i) => p ? Object.assign({ i }, p) : null).filter(Boolean);
+  /* วนไม่รู้จบ: มี 2 ชิ้นขึ้นไป จะทำสำเนา 3 ชุดต่อกัน แล้วกระโดดกลับชุดกลางแบบมองไม่เห็นรอยต่อ */
+  PR_N = items.length; PR_LOOP = PR_N >= 2;
+  const list = PR_LOOP ? [...items, ...items, ...items] : items;
   let h = items.length
-    ? `<div class="carousel"><button class="arw l" data-arw="-1" aria-label="ก่อนหน้า">${ARW_L}</button><div class="track" id="prTrack">${items.map(prCard).join('')}</div><button class="arw r" data-arw="1" aria-label="ถัดไป">${ARW_R}</button></div>`
+    ? `<div class="carousel${PR_LOOP ? ' loopc' : ''}" id="prCar"><button class="arw l" data-arw="-1" aria-label="ก่อนหน้า">${ARW_L}</button><div class="track${PR_LOOP ? ' loop' : ''}" id="prTrack">${list.map(prCard).join('')}</div><button class="arw r" data-arw="1" aria-label="ถัดไป">${ARW_R}</button>
+       ${PR_LOOP ? `<div class="pdots">${items.map((p, k) => `<button data-dot="${k}" aria-label="ประชาสัมพันธ์ที่ ${k + 1}"><i></i></button>`).join('')}</div>` : ''}</div>`
     : (ADMIN ? '' : '<div class="pempty">ยังไม่มีประชาสัมพันธ์ในขณะนี้</div>');
   if (ADMIN) {
     h += `<div class="prman"><div class="prman-h">จัดการช่องประชาสัมพันธ์ (4 ช่อง) <span>— เฉพาะผู้ดูแลระบบ</span></div><div class="prman-g">${PR.map((p, i) => p
@@ -317,22 +321,47 @@ function renderPR() {
   }
   box.innerHTML = h;
   const tr = $('#prTrack'); if (!tr) return;
-  const upd = () => { const over = tr.scrollWidth > tr.clientWidth + 4; document.querySelectorAll('#pr .arw').forEach(b => b.hidden = !over); };
+  const car = $('#prCar');
+  const upd = () => { const over = PR_LOOP || tr.scrollWidth > tr.clientWidth + 4; document.querySelectorAll('#pr .arw').forEach(b => b.hidden = !over); };
   upd(); setTimeout(upd, 400);
-  tr.addEventListener('mouseenter', () => slidePaused = true); tr.addEventListener('mouseleave', () => slidePaused = false);
-  tr.addEventListener('focusin', () => slidePaused = true); tr.addEventListener('focusout', () => slidePaused = false);
-  if (!reduceMotion()) slideTimer = setInterval(() => { if (!slidePaused && !document.hidden && !$('#mView').classList.contains('show')) moveTrack(1, true); }, 5000);
+  if (PR_LOOP) { prJump(prSetW()); requestAnimationFrame(() => prJump(prSetW())); prDots(); }
+  tr.addEventListener('scroll', () => { clearTimeout(prScrollT); prScrollT = setTimeout(prNormalize, 120); prDots(); }, { passive: true });
+  const pause = on => { slidePaused = on; car && car.classList.toggle('paused', on); };
+  tr.addEventListener('mouseenter', () => pause(true)); tr.addEventListener('mouseleave', () => pause(false));
+  tr.addEventListener('focusin', () => pause(true)); tr.addEventListener('focusout', () => pause(false));
+  tr.addEventListener('touchstart', () => pause(true), { passive: true }); tr.addEventListener('touchend', () => setTimeout(() => pause(false), 2500));
+  if (!reduceMotion()) slideTimer = setInterval(() => { if (!slidePaused && !document.hidden && !$('#mView').classList.contains('show')) moveTrack(1, true); }, PR_AUTO_MS);
+  else car && car.classList.add('paused');
+}
+var PR_AUTO_MS = 4500;          // เลื่อนอัตโนมัติทุก ๆ กี่มิลลิวินาที
+var PR_N = 0, PR_LOOP = false, prScrollT = null;
+const prStep = () => { const tr = $('#prTrack'), c = tr && tr.querySelector('.pcard'); return c ? c.offsetWidth + parseFloat(getComputedStyle(tr).columnGap || 18) : 0; };
+const prSetW = () => PR_N * prStep();
+function prJump(x) { const tr = $('#prTrack'); if (!tr) return; tr.style.scrollSnapType = 'none'; tr.style.scrollBehavior = 'auto'; tr.scrollLeft = x; requestAnimationFrame(() => { tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; }); }
+function prNormalize() {
+  if (!PR_LOOP) return; const tr = $('#prTrack'); if (!tr) return;
+  const W = prSetW(); if (!W) return;
+  if (tr.scrollLeft >= 2 * W - prStep() / 2) prJump(tr.scrollLeft - W);
+  else if (tr.scrollLeft < W - prStep() / 2) prJump(tr.scrollLeft + W);
+}
+function prDots() {
+  if (!PR_LOOP) return; const tr = $('#prTrack'), st = prStep(); if (!tr || !st) return;
+  const k = ((Math.round(tr.scrollLeft / st) % PR_N) + PR_N) % PR_N;
+  document.querySelectorAll('#pr .pdots button').forEach((b, i) => { const on = i === k; if (on && !b.classList.contains('on')) { b.classList.remove('on'); void b.offsetWidth; } b.classList.toggle('on', on); });
 }
 function moveTrack(dir, loop) {
   const tr = $('#prTrack'); if (!tr) return;
-  const card = tr.querySelector('.pcard'); if (!card) return;
-  const step = card.offsetWidth + 18;
-  if (dir > 0 && tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4) { if (loop || true) tr.scrollTo({ left: 0, behavior: 'smooth' }); return; }
+  const st = prStep(); if (!st) return;
+  if (PR_LOOP) { prNormalize(); tr.scrollBy({ left: dir * st, behavior: 'smooth' }); return; }
+  if (dir > 0 && tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4) { tr.scrollTo({ left: 0, behavior: 'smooth' }); return; }
   if (dir < 0 && tr.scrollLeft <= 2) { tr.scrollTo({ left: tr.scrollWidth, behavior: 'smooth' }); return; }
-  tr.scrollBy({ left: dir * step, behavior: 'smooth' });
+  tr.scrollBy({ left: dir * st, behavior: 'smooth' });
 }
-$('#pr').addEventListener('click', e => { const a = e.target.closest('[data-arw]'); if (a) moveTrack(Number(a.dataset.arw)); });
-window.addEventListener('resize', () => { const tr = $('#prTrack'); if (tr) document.querySelectorAll('#pr .arw').forEach(b => b.hidden = !(tr.scrollWidth > tr.clientWidth + 4)); });
+$('#pr').addEventListener('click', e => {
+  const a = e.target.closest('[data-arw]'); if (a) { moveTrack(Number(a.dataset.arw)); return; }
+  const d = e.target.closest('[data-dot]'); if (d) { const tr = $('#prTrack'); tr.scrollTo({ left: prSetW() + Number(d.dataset.dot) * prStep(), behavior: 'smooth' }); }
+});
+window.addEventListener('resize', () => { const tr = $('#prTrack'); if (!tr) return; document.querySelectorAll('#pr .arw').forEach(b => b.hidden = !(PR_LOOP || tr.scrollWidth > tr.clientWidth + 4)); if (PR_LOOP) prJump(prSetW() + (Math.round(tr.scrollLeft / prStep()) % PR_N) * prStep()); });
 
 /* ดูทั้งหมด */
 $('#prAll').onclick = () => {

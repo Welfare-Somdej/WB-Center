@@ -815,6 +815,39 @@ button.dfin{cursor:zoom-in}
 @media(max-width:640px){.wfx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wfx-card,.wfx-in{min-height:200px}.wfx-ill{width:78px;height:78px;font-size:42px;border-radius:22px}.wfx-front b{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){.wfx-in{transition:none}}
 
+/* สวัสดิการของเรา: แสดงอย่างเดียว (ไม่พลิก) */
+.wfx-show{position:relative;background:#fff;border:2px solid #2b2b2b;border-radius:26px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 12px;gap:10px;box-shadow:0 6px 0 rgba(0,0,0,.07);min-height:200px;cursor:default;perspective:none;transition:transform .3s,box-shadow .3s}
+.wfx-show b{font-size:14.5px;font-weight:500;line-height:1.45;color:var(--deep);flex:1;display:flex;align-items:center}
+.wfx-show:hover{transform:translateY(-5px);box-shadow:0 12px 0 rgba(0,0,0,.06),0 16px 28px rgba(31,74,61,.10)}
+.wfx-show:hover .wfx-ill{transform:scale(1.08) rotate(-4deg)}
+/* จัดเป็นแถวละ 6 ใบ แถวสุดท้ายที่ไม่เต็มจะอยู่กึ่งกลาง (ปรับตามความกว้างกล่อง) */
+.wfx{container-type:inline-size}
+.wfx .wfx-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.wfx .wfx-grid>.wfx-show{flex:0 0 calc((100% - 80px)/6)}
+@container (max-width:900px){.wfx .wfx-grid>.wfx-show{flex-basis:calc((100% - 48px)/4)}}
+@container (max-width:620px){.wfx .wfx-grid>.wfx-show{flex-basis:calc((100% - 32px)/3)}}
+@container (max-width:440px){.wfx .wfx-grid{gap:12px}.wfx .wfx-grid>.wfx-show{flex-basis:calc((100% - 12px)/2)}}
+@media(max-width:640px){.wfx-show{min-height:180px}}
+@media(prefers-reduced-motion:reduce){.wfx-show,.wfx-show .wfx-ill{transition:none}}
+
+/* ===== ประชาสัมพันธ์: เลื่อนอัตโนมัติแบบวนไม่รู้จบ ===== */
+.track.loop>.pcard:first-child,.track.loop>.pcard:last-child{margin:0}
+.track.loop>.pcard{flex-basis:calc((100% - 54px)/4);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.track.loop>.pcard:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 36px rgba(23,63,51,.18)}
+.loopc{-webkit-mask:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%)}
+.loopc .arw{-webkit-mask:none}
+.pdots{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.pdots button{width:26px;height:8px;border-radius:8px;border:0;padding:0;background:#dfe7e3;cursor:pointer;overflow:hidden;transition:width .35s}
+.pdots button i{display:block;height:100%;width:0;background:var(--gold2,#c9a24f);border-radius:8px}
+.pdots button.on{width:48px}
+.pdots button.on i{animation:prFill 4.5s linear forwards}
+.loopc.paused .pdots button.on i{animation-play-state:paused}
+@keyframes prFill{to{width:100%}}
+@media(max-width:1250px){.track.loop>.pcard{flex-basis:calc((100% - 36px)/3)}}
+@media(max-width:900px){.track.loop>.pcard{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:640px){.track.loop>.pcard{flex-basis:76%}.loopc{-webkit-mask:none;mask:none}}
+@media(prefers-reduced-motion:reduce){.track.loop>.pcard{transition:none}.pdots button.on i{animation:none;width:100%}}
+
 /* ===== ตอนพิมพ์: เหลือเฉพาะใบเบิก ===== */
 @media print{
  @page{size:A4;margin:0}
