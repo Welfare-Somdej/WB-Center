@@ -848,6 +848,10 @@ button.dfin{cursor:zoom-in}
 @media(max-width:640px){.track.loop>.pcard{flex-basis:76%}.loopc{-webkit-mask:none;mask:none}}
 @media(prefers-reduced-motion:reduce){.track.loop>.pcard{transition:none}.pdots button.on i{animation:none;width:100%}}
 
+/* ===== ลูกเล่นเมนูซ้าย: แถบไฮไลต์เลื่อนนุ่มนวล (คู่กับ js/motion.js) ===== */
+.sb .mi{transition:background-color .25s,color .25s,padding-left .25s}
+.sb .mi:hover{padding-left:20px}
+
 /* ===== ตอนพิมพ์: เหลือเฉพาะใบเบิก ===== */
 @media print{
  @page{size:A4;margin:0}
