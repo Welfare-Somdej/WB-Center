@@ -549,7 +549,7 @@ function renderTiles() {
     return `<button class="wtile${i % 2 ? ' gold' : ''}" data-go="${m.id}"><span class="wic">${icon(m.i, 24)}</span><b>${esc(m.t)}</b><small>${esc(sub)}</small></button>`;
   }).join('');
 }
-renderTiles();
+/* renderTiles(); — เลิกใช้แล้ว: การ์ดสวัสดิการของเราอยู่ใน js/ourwelfare.js */
 $('#heroAll').onclick = () => {   // จอคอมฯ มีเมนูซ้ายอยู่แล้ว จึงเลื่อนลงไปที่การ์ด "สวัสดิการของเรา"
   if (!DOCK.matches) { openSb(); return; }
   $('#wfTiles').closest('.band').scrollIntoView({ behavior: reduceMotionG() ? 'auto' : 'smooth', block: 'start' });

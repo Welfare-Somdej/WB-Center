@@ -787,6 +787,34 @@ button.dfin{cursor:zoom-in}
   .ei-doc{padding:14px;gap:12px}.ei-di{width:42px;height:42px}.ei-lv li{grid-template-columns:minmax(0,1fr) auto auto}.ei-bar{grid-column:1/-1;order:5}.ei-uni{padding:16px}}
 @media(prefers-reduced-motion:reduce){.ei-box{opacity:1;transform:none;transition:none}.ei-bar i{transition:none}.ei-lv,.ei-jump button{transition:none}}
 
+/* ===== หน้าแรก › สวัสดิการของเรา — การ์ดพลิก (js/ourwelfare.js) ===== */
+.wfx-sec{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.wfx-sec span{font-size:22px}
+.wfx-sec b{font-size:20px;font-weight:600;color:var(--deep)}
+.wfx-sec em{font-style:normal;background:#fff3d9;color:#8e6d2f;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.wfx-sec i{flex:1;height:2px;background:linear-gradient(90deg,#c9a24f,transparent);border-radius:2px}
+.wfx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-bottom:28px}
+.wfx-card{perspective:900px;min-height:210px;cursor:pointer;outline:none;border-radius:26px}
+.wfx-card:focus-visible{box-shadow:0 0 0 3px var(--gold2)}
+.wfx-in{position:relative;width:100%;height:100%;min-height:210px;transition:transform .6s cubic-bezier(.3,.9,.3,1.05);transform-style:preserve-3d}
+@media(hover:hover){.wfx-card:hover .wfx-in{transform:rotateY(180deg)}}
+.wfx-card.flip .wfx-in,.wfx-card:focus-within .wfx-in{transform:rotateY(180deg)}
+.wfx-f{position:absolute;inset:0;border-radius:26px;border:2px solid #2b2b2b;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 12px;gap:10px;box-shadow:0 6px 0 rgba(0,0,0,.07)}
+.wfx-front{background:#fff;justify-content:flex-start}
+.wfx-ill{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:52px;flex:none;transition:transform .3s}
+.wfx-front b{font-size:14.5px;font-weight:500;line-height:1.45;color:var(--deep);flex:1;display:flex;align-items:center}
+.wfx-back{transform:rotateY(180deg);background:linear-gradient(160deg,#1f4a3d,#2c6b57);color:#fff;border-color:#1f4a3d;justify-content:center;gap:6px}
+.wfx-bi{font-size:28px}
+.wfx-back b{font-size:14px;font-weight:600;line-height:1.4}
+.wfx-back p{margin:0;font-size:12.5px;line-height:1.5;opacity:.88}
+.wfx-go{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.wfx-btn{border:0;background:#c9a24f;color:#1f3b31;font:inherit;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;transition:background .2s,transform .2s}
+.wfx-btn:hover{background:#e0bb64;transform:translateY(-1px)}
+.wfx-back.many{gap:4px;padding:12px 10px}.wfx-back.many .wfx-bi{font-size:22px}.wfx-back.many .wfx-go{flex-direction:column;align-items:stretch;gap:5px;width:100%}.wfx-back.many .wfx-btn{padding:5px 6px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wfx-tel{margin-top:6px;font-size:12px;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+@media(max-width:640px){.wfx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wfx-card,.wfx-in{min-height:200px}.wfx-ill{width:78px;height:78px;font-size:42px;border-radius:22px}.wfx-front b{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.wfx-in{transition:none}}
+
 /* ===== ตอนพิมพ์: เหลือเฉพาะใบเบิก ===== */
 @media print{
  @page{size:A4;margin:0}
