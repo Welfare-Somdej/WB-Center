@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <!-- รูปและข้อความตัวอย่างตอนส่งลิงก์ใน LINE / Facebook (รูป: img/share-wb.jpg ขนาด 1200 × 630)
+       ★ ต้องเป็นลิงก์เต็มเสมอ (LINE / Facebook ไม่รู้จักที่อยู่แบบย่อ) ถ้าย้ายเว็บ ให้แก้ทั้ง og:url, og:image และ twitter:image -->
+  <meta property="og:url" content="https://welfare-somdej.github.io/WB-Center/">
+  <meta property="og:site_name" content="WB-Center">
+  <meta property="og:image" content="https://welfare-somdej.github.io/WB-Center/img/share-wb.jpg">
+  <meta property="og:image:secure_url" content="https://welfare-somdej.github.io/WB-Center/img/share-wb.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Welfare &amp; Benefits ระบบสวัสดิการและสิทธิประโยชน์">
+  <meta name="twitter:image" content="https://welfare-somdej.github.io/WB-Center/img/share-wb.jpg">
+  <link rel="image_src" href="https://welfare-somdej.github.io/WB-Center/img/share-wb.jpg">
+  <link rel="canonical" href="https://welfare-somdej.github.io/WB-Center/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="ระบบสวัสดิการและสิทธิประโยชน์">
+  <meta property="og:description" content="ยื่นเรื่องสวัสดิการ ดาวน์โหลดแบบฟอร์ม และติดตามกำหนดการ ได้ในที่เดียว | รพ.สมเด็จพระบรมราชเทวี ณ ศรีราชา สภากาชาดไทย">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="ยื่นเรื่องสวัสดิการ ดาวน์โหลดแบบฟอร์ม และติดตามกำหนดการ ได้ในที่เดียว">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+  <title>ระบบสวัสดิการและสิทธิประโยชน์ | รพ.สมเด็จพระบรมราชเทวี ณ ศรีราชา</title>
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/banner.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <!-- ===== เมนูสวัสดิการทั้งหมด (เปิดจากปุ่ม "สวัสดิการทั้งหมด" หรือปุ่ม ☰ บนมือถือ) ===== -->
+  <aside class="sb" id="sb" aria-label="เมนูสวัสดิการทั้งหมด">
+    <div class="brand">
+      <div class="lg"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M9 1h8v8h8v8h-8v8H9v-8H1V9h8z" fill="#d71920"/></svg></div>
+      <div><b>ระบบสวัสดิการ<br>และสิทธิประโยชน์</b><small>รพ.สมเด็จพระบรมราชเทวี ณ ศรีราชา<br>สภากาชาดไทย</small></div>
+      <button class="sbx" id="sbClose" aria-label="ปิดเมนู"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="ค้นหาเมนู เช่น ค่ารักษาพยาบาล" autocomplete="off" aria-label="ค้นหาเมนู"><ul id="qres" hidden></ul></div>
+    <nav id="nav"></nav>
+    <div class="sbfoot"><span>งานสวัสดิการและสิทธิประโยชน์<br>ฝ่ายทรัพยากรบุคคล</span><button class="verbadge" data-ver type="button" title="ดูรายละเอียดเวอร์ชัน">v<b class="appVer"></b></button></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <!-- ===== แถบติดต่อด้านบน ===== -->
+    <div class="tbar no-print">
+      <div class="tin">
+        <a class="tcall" href="tel:038320200,23400"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>038-320-200 ต่อ 23400</a>
+        <span class="tdept">งานสวัสดิการและสิทธิประโยชน์ ฝ่ายทรัพยากรบุคคล</span>
+        <span class="tdate"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="todayChip"></span></span>
+        <button class="user" id="userBtn"><span class="av" id="av">บุ</span><span class="nm"><b id="uname">บุคลากร</b> · <small id="urole">เข้าสู่ระบบผู้ดูแล</small></span></button>
+      </div>
+    </div>
+
+    <!-- ===== เมนูหลัก: ซ้าย / โลโก้กลาง / ขวา ===== -->
+    <header class="top no-print">
+      <nav class="tnav" aria-label="เมนูหลัก">
+        <button class="hamb" id="hamb" aria-label="เปิดเมนู"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <div class="tl">
+          <button class="tlink" data-top="home" data-go="home">หน้าหลัก</button>
+          <button class="tlink" data-top="all" id="allBtn">สวัสดิการทั้งหมด<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="tlink" data-scroll="#calBox">ปฏิทินวันหยุด</button>
+        </div>
+        <button class="tlogo" data-go="home" aria-label="หน้าหลัก ระบบสวัสดิการและสิทธิประโยชน์"><span><svg width="30" height="30" viewBox="0 0 26 26"><path d="M9 1h8v8h8v8h-8v8H9v-8H1V9h8z" fill="#d71920"/></svg><small>สวัสดิการ</small></span></button>
+        <div class="tr">
+          <button class="tlink" data-go="edu" data-top="edu">เบิกค่าเล่าเรียนบุตร</button>
+          <button class="tlink" data-scroll="#find">ค้นหาสวัสดิการ</button>
+          <button class="tlink" data-scroll="#contact">ติดต่อเรา</button>
+        </div>
+        <button class="hsearch" data-scroll="#find" aria-label="ค้นหาสวัสดิการ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </nav>
+    </header>
+    <div class="adminbar" id="adminbar" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span>โหมดผู้ดูแลระบบ (<b id="admCode"></b>) — เพิ่ม แก้ไข ลบ ประชาสัมพันธ์ กำหนดการ และเอกสารได้</span><button class="btn sm" id="logoutBtn">ออกจากโหมดผู้ดูแล</button></div>
+
+    <main>
+      <div class="syserr" id="sysErr" hidden><b>ระบบพบข้อผิดพลาด — กรุณาถ่ายภาพหน้าจอส่งผู้ดูแลระบบ</b></div>
+<!-- ===================== หน้าแรก ===================== -->
+<section class="view homev" id="view-home">
+  <!-- แบนเนอร์: รูปโรงพยาบาล (ผู้ดูแลเปลี่ยน/ลบรูปได้ — ลบแล้วกลับเป็นรูปเริ่มต้น) + ข้อความต้อนรับ -->
+  <section class="hero3" aria-label="แบนเนอร์โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา">
+    <div class="hbg" id="heroBg"></div>
+    <div class="hfade" aria-hidden="true"></div>
+    <div class="htext">
+      <p class="hscript">Welfare &amp; Benefits</p>
+      <h1>ระบบสวัสดิการและสิทธิประโยชน์</h1>
+      <p class="hsub">ยื่นเรื่องสวัสดิการ ดาวน์โหลดแบบฟอร์ม และติดตามกำหนดการ ได้ในที่เดียว</p>
+      <div class="hbtns">
+        <button class="gbtn" data-go="edu">เบิกค่าเล่าเรียนบุตร</button>
+        <button class="obtn" id="heroAll">ดูสวัสดิการทั้งหมด</button>
+      </div>
+    </div>
+    <div class="banner-adm" id="bannerAdm" hidden></div>
+  </section>
+
+  <!-- ประชาสัมพันธ์ -->
+  <section class="band band-mint">
+    <svg class="bandline" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="none"><path d="M-40 520C220 360 300 120 620 40" stroke="#e4cf93" stroke-width="2" fill="none" opacity=".8"/><path d="M1480 80C1260 200 1180 420 860 560" stroke="#fff" stroke-width="1.5" fill="none" opacity=".5"/></svg>
+    <div class="bin">
+      <div class="ghead"><span class="gscript" aria-hidden="true">News</span><h2>ประชาสัมพันธ์</h2></div>
+      <p class="gsub">ข่าวสารและประกาศล่าสุดจากงานสวัสดิการและสิทธิประโยชน์</p>
+      <div id="pr"></div>
+      <div class="bcenter"><button class="wbtn" id="prAll" type="button">ดูประชาสัมพันธ์ทั้งหมด</button></div>
+    </div>
+  </section>
+
+  <!-- สวัสดิการของเรา — การ์ดแสดงรายการ (แก้รายการใน js/ourwelfare.js) -->
+  <section class="band">
+    <div class="bin wide wfcal">
+      <div class="wfcol">
+        <div class="ghead"><span class="gscript" aria-hidden="true">Benefits</span><h2>สวัสดิการของเรา</h2></div>
+        <p class="gsub mute">สวัสดิการและสิทธิประโยชน์ที่บุคลากรได้รับ</p>
+        <div class="wtiles" id="wfTiles"></div>
+      </div>
+      <!-- ปฏิทินวันหยุด (ด้านขวาของการ์ดสวัสดิการ) -->
+        <aside class="side2" id="calBox">
+          <section class="card cal">
+            <div class="h" style="margin:0"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>ปฏิทินวันหยุดนักขัตฤกษ์</h2></div>
+            <div class="mh"><button id="prevM" aria-label="เดือนก่อน">‹</button><b id="mTitle"></b><button id="nextM" aria-label="เดือนถัดไป">›</button></div>
+            <div class="grid7" id="cal"></div>
+            <div class="legend" id="legend"></div>
+            <div class="mcount" id="monthCount"></div>
+            <div class="evh"><b id="evTitle">วันหยุดที่จะถึง</b><span><button class="btn sm" id="evAll" hidden>ดูทั้งหมด</button> <button class="btn sm pri" id="evAdd" hidden>+ เพิ่ม</button></span></div>
+            <div id="evList"></div>
+          </section>
+        </aside>
+    </div>
+  </section>
+
+  <!-- ค้นหาสวัสดิการ -->
+  <section class="band band-soft">
+    <div class="bin findonly">
+      <div class="find" id="find">
+        <p class="hscript sm">Find your benefits</p>
+        <h3>ค้นหาสวัสดิการ</h3>
+        <p class="fhint">พิมพ์ชื่อเอกสาร หรือชื่อสวัสดิการ ระบบจะค้นจากเอกสารทุกเมนูให้</p>
+        <div class="fbar">
+          <label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fq" placeholder="ชื่อเอกสาร หรือ สวัสดิการ" autocomplete="off" aria-label="ค้นหาสวัสดิการ"></label>
+          <select id="fs" aria-label="หมวดสวัสดิการ"><option value="">ทุกหมวดสวัสดิการ</option></select>
+          <button id="fgo" type="button">ค้นหา</button>
+        </div>
+        <div class="fres" id="fres"></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="view dpage" id="view-docs" hidden>
+  <!-- หัวข้อ: ชื่อเมนู (เล็ก) + ชื่อหัวข้อย่อย (ใหญ่) + คำอธิบาย -->
+  <div class="dhead">
+    <div class="deyebrow"><span aria-hidden="true"></span><b id="docCrumb"></b><span aria-hidden="true"></span></div>
+    <h1 id="docTitle"></h1>
+    <p class="ddesc" id="docDesc"></p>
+    <span id="docIcon" hidden></span>
+  </div>
+  <div id="docInfo" hidden></div>
+  <!-- การ์ดเอกสาร (เต็มความกว้าง) -->
+  <div class="dmain">
+    <div class="h" id="docHead"><h2 id="docCount">เอกสาร</h2><button class="btn pri sm" id="docAdd" hidden>+ เพิ่มเอกสาร</button></div>
+    <div class="dcards" id="docList"></div>
+  </div>
+</section>
+
+<div class="modal no-print" id="mDoc"><div class="mbox" style="max-width:460px"><h3 id="docMTitle">เพิ่มเอกสาร</h3>
+  <label class="fl" for="docN">ชื่อเอกสาร *</label><input class="in" id="docN" maxlength="120" placeholder="เช่น ระเบียบสภากาชาดไทย ว่าด้วย ...">
+  <label class="fl">แหล่งไฟล์</label>
+  <div class="seg"><label><input type="radio" name="docSrc" value="file" checked><span>อัปโหลดไฟล์</span></label><label><input type="radio" name="docSrc" value="link"><span>ลิงก์</span></label></div>
+  <div id="docFileBox"><input class="in" type="file" id="docF" accept="application/pdf,image/*,.doc,.docx,.xls,.xlsx" style="padding:8px;margin-top:6px"></div>
+  <div id="docLinkBox" hidden><input class="in" id="docL" placeholder="https://..." style="margin-top:6px"></div>
+  <div class="err" id="docErr"></div>
+  <div class="mact"><button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="docSave">บันทึก</button></div></div></div>
+
+<!-- popup ของหน้าแรก -->
+<div class="modal no-print" id="mBanner"><div class="mbox" style="max-width:500px"><h3 id="bnTitle">ใส่รูปแบนเนอร์</h3>
+  <p style="margin:0;color:var(--mute);font-size:14px">ขนาดที่แนะนำ 1920 × 400 พิกเซล (ภาพแนวนอนยาว) ไฟล์ JPG หรือ PNG</p>
+  <label class="fl">แหล่งรูป</label>
+  <div class="seg"><label><input type="radio" name="bnSrc" value="file" checked><span>อัปโหลดไฟล์</span></label><label><input type="radio" name="bnSrc" value="link"><span>ลิงก์ Google Drive</span></label></div>
+  <div id="bnFileBox"><input class="in" type="file" id="bnF" accept="image/*" style="padding:8px;margin-top:6px"></div>
+  <div id="bnLinkBox" hidden><input class="in" id="bnL" placeholder="https://drive.google.com/file/d/..." style="margin-top:6px"></div>
+  <label class="fl" for="bnAlt">คำอธิบายรูป (ไม่บังคับ)</label><input class="in" id="bnAlt" maxlength="120" placeholder="เช่น งานสวัสดิการและสิทธิประโยชน์">
+  <img id="bnPrev" alt="" style="display:none;width:100%;margin-top:12px;border-radius:10px;border:1px solid var(--line)">
+  <div class="err" id="bnErr"></div>
+  <div class="mact"><button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="bnSave">บันทึก</button></div></div></div>
+<div class="modal no-print" id="mPR"><div class="mbox"><h3 id="prTitle">แก้ไขประชาสัมพันธ์</h3>
+  <label class="fl" for="prT">หัวข้อ *</label><input class="in" id="prT" maxlength="90">
+  <label class="fl" for="prD">รายละเอียด</label><textarea class="in" id="prD" maxlength="300"></textarea>
+  <label class="fl">แหล่งไฟล์</label>
+  <div class="seg"><label><input type="radio" name="prSrc" value="file" checked><span>อัปโหลดไฟล์</span></label><label><input type="radio" name="prSrc" value="link"><span>ลิงก์ YouTube / Drive</span></label></div>
+  <div id="prFileBox"><input class="in" type="file" id="prF" accept="image/*,video/*,application/pdf" style="padding:8px;margin-top:6px"></div>
+  <div id="prLinkBox" hidden><input class="in" id="prL" placeholder="วางลิงก์ YouTube หรือ Google Drive" style="margin-top:6px">
+    <label class="fl" for="prLT">ลิงก์นี้เป็น</label><select class="in" id="prLT"><option value="vid">วิดีโอ</option><option value="img">รูปภาพ</option><option value="pdf">PDF</option></select></div>
+  <div style="font-size:13px;color:var(--mute);margin-top:4px" id="prFileNow"></div>
+  <label class="fl" for="prDate">วันที่ประกาศ</label><input class="in" type="date" id="prDate">
+  <div class="err" id="prErr"></div>
+  <div class="mact"><button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="prSave">บันทึก</button></div></div></div>
+<div class="modal no-print" id="mEv"><div class="mbox" style="max-width:440px"><h3 id="evMTitle">เพิ่มวันหยุด</h3>
+  <label class="fl" for="evD">วันที่ *</label><input class="in" type="date" id="evD">
+  <label class="fl" for="evT">ชื่อวันหยุด *</label><input class="in" id="evT" maxlength="80" placeholder="เช่น วันหยุดชดเชยวันสงกรานต์">
+  <label class="fl" for="evC">ประเภท</label><select class="in" id="evC"></select>
+  <label class="fl" for="evX">รายละเอียด</label><textarea class="in" id="evX" maxlength="500" placeholder="พิมพ์รายละเอียดเพิ่มเติม เช่น ความสำคัญของวัน หรือหมายเหตุสำหรับบุคลากร"></textarea>
+  <div class="err" id="evErr"></div>
+  <div class="mact"><button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="evSave">บันทึก</button></div></div></div>
+<!-- ===================== เมนูแบบหน้าเดียว (view: 'one' — โค้ดอยู่ใน js/onepage.js) ===================== -->
+<section class="view eipage" id="view-one" hidden>
+  <div class="dhead ei-head">
+    <div class="deyebrow"><span aria-hidden="true"></span><b id="opEyebrow"></b><span aria-hidden="true"></span></div>
+    <h1 id="opTitle"></h1>
+    <p class="ddesc" id="opDesc"></p>
+    <div class="ei-jump" id="opJump"></div>
+  </div>
+  <div class="op-tl" id="opSecs"></div>
+  <aside class="ei-note" id="opNote" hidden><span class="ei-ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><div><b>หมายเหตุ</b><ul id="opNoteL"></ul></div></aside>
+</section>
+
+<!-- ===================== เมนู: สวัสดิการเบิกค่าเล่าเรียนบุตร (หน้าเดียว — โค้ดอยู่ใน js/eduinfo.js) ===================== -->
+<section class="view eipage" id="view-eduinfo" hidden>
+  <div class="dhead ei-head">
+    <div class="deyebrow"><span aria-hidden="true"></span><b>สวัสดิการและสิทธิประโยชน์</b><span aria-hidden="true"></span></div>
+    <h1>สวัสดิการเบิกค่าเล่าเรียนบุตร</h1>
+    <p class="ddesc">เตรียมเอกสารให้ครบ ดาวน์โหลดแบบฟอร์ม และตรวจสอบอัตราที่เบิกได้ ในหน้าเดียว</p>
+    <div class="ei-jump"><button data-jump="#eiBox1"><i>1</i>เอกสารประกอบการเบิก</button><button data-jump="#eiBox2"><i>2</i>อัตราการเบิก</button><button data-jump="#eiNoteBox"><i>!</i>หมายเหตุ</button></div>
+  </div>
+
+  <!-- กล่องที่ 1 -->
+  <section class="ei-box" id="eiBox1">
+    <div class="ei-bh"><span class="ei-no">1</span><div><h2>เอกสารที่ใช้ประกอบการเบิกค่าเล่าเรียนบุตร</h2><p>ยื่นพร้อมกันทั้ง 3 รายการ</p></div></div>
+    <ol class="ei-docs">
+      <li class="ei-doc ei-main"><span class="ei-di">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9.5 12h6M9.5 15h6M9.5 18h4"/></svg></span>
+        <div class="ei-dt"><b>แบบฟอร์มการเบิกค่าเล่าเรียนบุตร</b>
+          <span class="ei-dup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="12" height="16" rx="1.5"/><path d="M8 7h12v14H8"/></svg>ต้องพิมพ์หน้า-หลังเท่านั้น</span>
+          <div class="ei-files" id="efFiles"></div>
+          <p class="ei-dhint">ดาวน์โหลดหรือพิมพ์ แล้วกรอกด้วยลายมือ ลงลายมือชื่อให้ครบ</p>
+        </div></li>
+      <li class="ei-doc"><span class="ei-di">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+        <div class="ei-dt"><b>ใบเสร็จรับเงิน <span class="ei-tag red">ฉบับจริงเท่านั้น</span></b><p>ใส่ยอดจริงตามใบเสร็จ</p></div></li>
+      <li class="ei-doc"><span class="ei-di">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12h6"/><path d="m15 17 1 4 2-1.5 2 1.5 1-4"/></svg></span>
+        <div class="ei-dt"><b>ใบประกาศอัตราค่าธรรมเนียม <span class="ei-tag">ฉบับสำเนา</span></b><p>ขอได้ที่ทางโรงเรียน - มหาวิทยาลัย</p></div></li>
+    </ol>
+    <div class="ei-ex">
+      <div class="ei-exh"><span class="ei-di"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><b>ตัวอย่างการกรอกแบบฟอร์ม</b><p>ดูก่อนกรอกจริง เพื่อลดการแก้ไขและยื่นได้เร็วขึ้น</p></div></div>
+      <div class="ei-files" id="efEx"></div>
+    </div>
+  </section>
+
+  <!-- กล่องที่ 2 -->
+  <section class="ei-box ei-rate" id="eiBox2">
+    <div class="ei-bh"><span class="ei-no">2</span><div><h2>อัตราการเบิกค่าเล่าเรียนบุตร</h2><p>ตามกรมบัญชีกลาง (หน่วย : บาท)</p></div><span class="ei-must"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6M12 16.5v.5"/></svg>ระบุยอดเงินตามใบเสร็จเท่านั้น</span></div>
+    <div class="ei-chips" id="efChips" role="group" aria-label="เลือกประเภทสถานศึกษา">
+      <button data-t="-1" class="on">ทั้งหมด</button><button data-t="0"><i class="ec0"></i>รัฐบาล</button><button data-t="1"><i class="ec1"></i>เอกชน-รับเงินอุดหนุน</button><button data-t="2"><i class="ec2"></i>เอกชน-ไม่รับเงินอุดหนุน</button>
+    </div>
+    <div class="ei-lvs" id="efRates"></div>
+    <div class="ei-uni"><span class="ei-emo" aria-hidden="true">🎓</span><div><small>ปริญญาตรี</small><b>เบิกได้ไม่เกิน <em id="efUni"></em> บาท ต่อปี</b></div></div>
+  </section>
+
+  <!-- หมายเหตุ -->
+  <aside class="ei-note" id="eiNoteBox"><span class="ei-ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><div><b>หมายเหตุ</b><ul id="efNote"></ul></div></aside>
+</section>
+
+<!-- ===================== เมนู: สวัสดิการเบิกค่าเล่าเรียนบุตร — กรอกใบเบิกออนไลน์ ===================== -->
+<section class="view narrow" id="view-edu" hidden>
+  <button class="btn sm ei-back no-print" data-go="edu">← กลับหน้าสวัสดิการเบิกค่าเล่าเรียนบุตร</button>
+  <div class="title no-print"><h2>สวัสดิการเบิกค่าเล่าเรียนบุตร</h2><p>ใบเบิกเงินสวัสดิการเกี่ยวกับการศึกษาของบุตร (FM-HRM-039/02)</p></div>
+  <!-- กรอกใบเบิก -->
+  <div id="eduForm" class="no-print">
+    <p class="note" style="margin:-6px 0 16px">กรอกข้อมูลให้ครบ แล้วกด “ตรวจสอบและพิมพ์” ระบบจะจัดหน้าตามแบบฟอร์ม FM-HRM-039/02 ให้ ช่องลงชื่อเว้นไว้สำหรับลายเซ็นจริงเท่านั้น</p>
+    <div id="eduErrs"></div>
+    <form id="eduF" novalidate></form>
+  </div>
+
+  <!-- ตัวอย่างก่อนพิมพ์ -->
+  <div id="eduPreview" hidden>
+    <div class="toolbar no-print">
+      <button class="btn" id="eduBack">← แก้ไขข้อมูล</button>
+      <button class="btn pri" id="eduPrint">พิมพ์แบบฟอร์ม</button>
+      <button class="btn" id="eduNew">+ กรอกใบเบิกใหม่</button>
+      <span class="note">ข้อความสีน้ำเงินตัวหนาคือข้อมูลที่กรอก (พิมพ์ออกมาเป็นสีดำ)</span>
+    </div>
+    <div class="duplex no-print" role="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>หมายเหตุ: กรุณาพิมพ์เอกสาร หน้า-หลังเท่านั้น</span></div>
+    <div class="paperwrap" id="eduPaper"></div>
+  </div>
+</section>
+<!-- หน้าเอกสาร (view-docs) และ popup เพิ่มเอกสาร (mDoc) อยู่ในไฟล์ Home.html แล้ว ไม่ต้องใส่ซ้ำที่นี่ -->
+      <!-- เมนูใหม่แบบมีหน้าจอเฉพาะ: วางโค้ดหน้าจอ (section class="view") ตรงนี้ -->
+    </main>
+
+    <!-- ===== ส่วนท้าย ===== -->
+    <footer class="foot no-print" id="contact">
+      <div class="fin">
+        <div class="flogo" role="img" aria-label="โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา สภากาชาดไทย"></div>
+        <div class="ftxt"><b>งานสวัสดิการและสิทธิประโยชน์ ฝ่ายทรัพยากรบุคคล</b>โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา สภากาชาดไทย<br>ติดต่อสอบถาม 038-320-200 ต่อ 23400<br><button class="verpill" data-ver type="button" title="ดูรายละเอียดเวอร์ชัน"><i></i>เวอร์ชัน <b id="appVer"></b><span class="verupd"> · อัปเดต <span class="appUpd"></span></span></button></div>
+        <a class="fcall" href="tel:038320200,23400">โทร 038-320-200 ต่อ 23400</a>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ===== popup กลาง ===== -->
+<div class="modal no-print" id="modal"><div class="modal-box"><h3 id="mT"></h3><p id="mB"></p><div class="modal-act"><button class="btn" id="mNo">ยกเลิก</button><button class="btn pri" id="mYes">ตกลง</button></div></div></div>
+<div class="modal no-print" id="mLogin"><div class="mbox" style="max-width:400px"><h3>เข้าสู่ระบบผู้ดูแล</h3><p style="margin:0;color:var(--mute);font-size:14px">เฉพาะผู้ดูแลระบบงานสวัสดิการฯ เท่านั้น</p><label class="fl" for="admIn">เลขประจำตัว 7 หลัก</label><input class="in" id="admIn" inputmode="numeric" maxlength="7" autocomplete="off"><div class="err" id="admErr"></div><div class="mact"><button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="admGo">เข้าสู่ระบบ</button></div></div></div>
+<div class="modal viewer no-print" id="mView"><div class="mbox"><div id="vBody"></div><div class="mact" style="margin-top:10px"><b id="vTitle" style="margin-right:auto;align-self:center"></b><a class="btn" id="vOpen" target="_blank" rel="noopener" hidden>เปิดในแท็บใหม่</a><button class="btn" data-close>ปิด</button></div></div></div>
+<div class="toast no-print" id="toast"></div>
+<div class="loading no-print" id="loading"><div class="spin"></div><span>กำลังโหลด...</span></div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/version.js"></script>
+<script src="js/edu.js"></script>
+<script src="js/eduinfo.js"></script>
+<script src="js/onepage.js"></script>
+<script src="js/ourwelfare.js"></script>
+<script src="js/motion.js"></script>
+<!-- เมนูใหม่แบบมีหน้าจอเฉพาะ: เพิ่ม <script src="js/xxx.js"></script> ตรงนี้ -->
+</body>
+</html>
