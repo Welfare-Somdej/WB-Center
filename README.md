@@ -16,6 +16,7 @@ js/config.js          ★ ลิงก์ API (Web app URL) — ตั้งค�
 js/api.js             ตัวเชื่อมหน้าเว็บกับ Apps Script
 js/app.js             เมนู ค้นหา ผู้ดูแล หน้าแรก หน้าเอกสาร
 js/edu.js             เบิกค่าเล่าเรียนบุตร (กรอกใบเบิกออนไลน์)
+js/version.js         ป้ายเวอร์ชัน (ท้ายเมนูซ้าย / ท้ายหน้าเว็บ) — เลขอยู่ที่ APP_VERSION, APP_UPDATED ใน js/config.js
 js/motion.js          ลูกเล่นการเปลี่ยนหน้า (ชิ้นส่วนลอยขึ้นทีละชิ้น) — ปิดได้ที่ MOTION_ON
 js/ourwelfare.js      หน้าแรก › สวัสดิการของเรา (การ์ดแสดงรายการ) — แก้รายการที่ OUR_WELFARE
 js/onepage.js         เมนูแบบหน้าเดียว (view: 'one', sec = หัวข้อ) เช่น เงินช่วยเหลือภัยพิบัติ

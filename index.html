@@ -43,7 +43,7 @@
     </div>
     <div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="ค้นหาเมนู เช่น ค่ารักษาพยาบาล" autocomplete="off" aria-label="ค้นหาเมนู"><ul id="qres" hidden></ul></div>
     <nav id="nav"></nav>
-    <div class="sbfoot">งานสวัสดิการและสิทธิประโยชน์<br>ฝ่ายทรัพยากรบุคคล</div>
+    <div class="sbfoot"><span>งานสวัสดิการและสิทธิประโยชน์<br>ฝ่ายทรัพยากรบุคคล</span><button class="verbadge" data-ver type="button" title="ดูรายละเอียดเวอร์ชัน">v<b class="appVer"></b></button></div>
   </aside>
   <div class="scrim" id="scrim"></div>
 
@@ -296,7 +296,7 @@
     <footer class="foot no-print" id="contact">
       <div class="fin">
         <div class="flogo" role="img" aria-label="โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา สภากาชาดไทย"></div>
-        <div class="ftxt"><b>งานสวัสดิการและสิทธิประโยชน์ ฝ่ายทรัพยากรบุคคล</b>โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา สภากาชาดไทย<br>ติดต่อสอบถาม 038-320-200 ต่อ 23400<br><small style="opacity:.7">เวอร์ชัน <span id="appVer"></span></small></div>
+        <div class="ftxt"><b>งานสวัสดิการและสิทธิประโยชน์ ฝ่ายทรัพยากรบุคคล</b>โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา สภากาชาดไทย<br>ติดต่อสอบถาม 038-320-200 ต่อ 23400<br><button class="verpill" data-ver type="button" title="ดูรายละเอียดเวอร์ชัน"><i></i>เวอร์ชัน <b id="appVer"></b><span class="verupd"> · อัปเดต <span class="appUpd"></span></span></button></div>
         <a class="fcall" href="tel:038320200,23400">โทร 038-320-200 ต่อ 23400</a>
       </div>
     </footer>
@@ -313,7 +313,7 @@
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
-<script>document.getElementById('appVer').textContent = APP_VERSION;</script>
+<script src="js/version.js"></script>
 <script src="js/edu.js"></script>
 <script src="js/eduinfo.js"></script>
 <script src="js/onepage.js"></script>

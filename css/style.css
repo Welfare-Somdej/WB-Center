@@ -852,6 +852,17 @@ button.dfin{cursor:zoom-in}
 .sb .mi{transition:background-color .25s,color .25s,padding-left .25s}
 .sb .mi:hover{padding-left:20px}
 
+/* ===== ป้ายเวอร์ชัน (js/version.js) ===== */
+.sbfoot{display:flex;align-items:flex-end;gap:10px}
+.sbfoot>span{flex:1;min-width:0}
+.verbadge{flex:none;border:1px solid var(--line);background:var(--mintsoft);color:var(--deep);font:inherit;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}
+.verbadge:hover{background:#fff;border-color:var(--gold2)}
+.verpill{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#e6f1ec;font:inherit;font-size:13px;padding:3px 12px;border-radius:999px;cursor:pointer;transition:background .2s}
+.verpill:hover{background:rgba(255,255,255,.18)}
+.verpill b{color:#fff;font-weight:600}
+.verpill i{width:7px;height:7px;border-radius:50%;background:#6fdc9c;box-shadow:0 0 0 3px rgba(111,220,156,.25)}
+#mB.pre{white-space:pre-line;line-height:1.9}
+
 /* ===== ตอนพิมพ์: เหลือเฉพาะใบเบิก ===== */
 @media print{
  @page{size:A4;margin:0}

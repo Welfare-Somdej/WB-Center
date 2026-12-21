@@ -6,4 +6,5 @@
 const API_URL = 'https://script.google.com/macros/s/AKfycbxVA2HA1FKPd_MMVMYrb1d62PHodf_yWLT0OHr9x78f9CvM4d08f-rayoE_BM3feW6Xpw/exec';
 
 /* เลขเวอร์ชันระบบ — เปลี่ยนทุกครั้งที่ทำเวอร์ชันใหม่ (ให้ตรงกับ APP_VERSION ใน Code.gs) */
-const APP_VERSION = '2.3';
+const APP_VERSION = '2.4';
+const APP_UPDATED = '21 ธันวาคม 2569';   // วันที่อัปเดตเวอร์ชันนี้ (แสดงคู่กับเลขเวอร์ชัน)
