@@ -274,6 +274,7 @@ $('#todayChip').textContent = `${NOW.getDate()} ${MON[NOW.getMonth()]} ${NOW.get
  *  หน้าแรก: ประชาสัมพันธ์ 4 ช่อง + ปฏิทินวันหยุดนักขัตฤกษ์
  * ===================================================================== */
 try {
+const PR_MAX = 20;   // จำนวนช่องประชาสัมพันธ์สูงสุด (ต้องตรงกับ PR_MAX ใน Code.gs)
 let PR = [null, null, null, null], EV = [], BANNER = null, loaded = false;
 
 /* ---------- ประชาสัมพันธ์ ---------- */
@@ -315,9 +316,10 @@ function renderPR() {
        ${PR_LOOP ? `<div class="pdots">${items.map((p, k) => `<button data-dot="${k}" aria-label="ประชาสัมพันธ์ที่ ${k + 1}"><i></i></button>`).join('')}</div>` : ''}</div>`
     : (ADMIN ? '' : '<div class="pempty">ยังไม่มีประชาสัมพันธ์ในขณะนี้</div>');
   if (ADMIN) {
-    h += `<div class="prman"><div class="prman-h">จัดการช่องประชาสัมพันธ์ (4 ช่อง) <span>— เฉพาะผู้ดูแลระบบ</span></div><div class="prman-g">${PR.map((p, i) => p
+    const used = PR.filter(Boolean).length;
+    h += `<div class="prman"><div class="prman-h">จัดการประชาสัมพันธ์ (${used} รายการ จาก ${PR.length} ช่อง · สูงสุด ${PR_MAX}) <span>— เฉพาะผู้ดูแลระบบ</span></div><div class="prman-g">${PR.map((p, i) => p
       ? `<div class="pm card"><div class="pm-th ${esc(p.type)}">${mediaHTML(p)}</div><div class="pm-b"><small>ช่องที่ ${i + 1} · ${TYPE_TH[p.type] || ''}</small><b>${esc(p.title)}</b><span><button class="btn sm" data-pr-edit="${i}">แก้ไข</button><button class="btn sm del" data-pr-del="${i}">ลบ</button></span></div></div>`
-      : `<div class="pm card pm-empty"><small>ช่องที่ ${i + 1} ว่าง</small><button class="btn pri sm" data-pr-edit="${i}">+ เพิ่มประชาสัมพันธ์</button></div>`).join('')}</div></div>`;
+      : `<div class="pm card pm-empty"><small>ช่องที่ ${i + 1} ว่าง</small><button class="btn pri sm" data-pr-edit="${i}">+ เพิ่มประชาสัมพันธ์</button></div>`).join('')}${PR.length < PR_MAX ? `<button class="pm card pm-new" data-pr-edit="${PR.length}" type="button"><span>+</span><b>เพิ่มช่องประชาสัมพันธ์</b><small>ช่องที่ ${PR.length + 1}</small></button>` : ''}</div></div>`;
   }
   box.innerHTML = h;
   const tr = $('#prTrack'); if (!tr) return;

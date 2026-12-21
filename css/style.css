@@ -863,6 +863,12 @@ button.dfin{cursor:zoom-in}
 .verpill i{width:7px;height:7px;border-radius:50%;background:#6fdc9c;box-shadow:0 0 0 3px rgba(111,220,156,.25)}
 #mB.pre{white-space:pre-line;line-height:1.9}
 
+/* ===== ปุ่มเพิ่มช่องประชาสัมพันธ์ (ผู้ดูแล) ===== */
+.pm-new{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:120px;border:2px dashed var(--gold2,#c9a24f);background:#fffcf4;color:var(--deep);font:inherit;cursor:pointer;transition:background .2s,transform .2s}
+.pm-new:hover{background:#fff6df;transform:translateY(-2px)}
+.pm-new span{width:40px;height:40px;border-radius:50%;background:var(--gold2,#c9a24f);color:#fff;display:grid;place-items:center;font-size:26px;line-height:1}
+.pm-new b{font-weight:600;font-size:15px}.pm-new small{color:#8e6d2f}
+
 /* ===== ตอนพิมพ์: เหลือเฉพาะใบเบิก ===== */
 @media print{
  @page{size:A4;margin:0}
