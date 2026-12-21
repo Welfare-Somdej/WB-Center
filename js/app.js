@@ -5,20 +5,16 @@
 /* ---------- รายการเมนูด้านซ้าย ----------
  *  id   = รหัสเมนู (ห้ามซ้ำ)       t = ชื่อที่แสดง        i = ไอคอน (ดู ICONS)
  *  sub  = หัวข้อย่อย (ถ้ามี)        view = หน้าจอเฉพาะ (ไม่ระบุ = หน้าเอกสารอัตโนมัติ)
+ *  hide = ไม่แสดงในเมนู   parent = เมนูที่ไฮไลต์แทนเมื่อเปิดหน้านี้
  *  subView = หน้าจอเฉพาะของบางหัวข้อย่อย เช่น { 2: 'edu' }   defaultSub = หัวข้อย่อยที่เปิดเมื่อกดจากปุ่มลัด
  *  เพิ่มเมนูเอกสารใหม่: เพิ่มบรรทัดเดียวที่นี่ก็ใช้งานได้ทันที (ผู้ดูแลอัปโหลดเอกสารเองได้)
  */
 const MENUS = [
   { id: 'home', t: 'หน้าหลัก', i: 'home', view: 'home' },
   { g: 'งานสวัสดิการและสิทธิประโยชน์' },
-  { id: 'edu',  t: 'สวัสดิการเบิกค่าเล่าเรียนบุตร', i: 'edu', sub: ['เอกสารที่ใช้ประกอบการเบิกค่าเล่าเรียนบุตร', 'อัตราการเบิกค่าเล่าเรียนบุตร (ตามกรมบัญชีกลาง)', 'แบบฟอร์มเบิกค่าเล่าเรียนบุตร'], subView: { 2: 'edu' }, defaultSub: 2,
-    /* info = ข้อความแนะนำที่แสดงบนหน้าหัวข้อย่อย (ลำดับหัวข้อย่อย: เนื้อหา)
-     *   t = ชื่อรายการ   note = รายละเอียดเพิ่มเติม   warn = ข้อความเตือน (สีแดง)   go = [เมนู, หัวข้อย่อย] ปุ่มลัด   btn = ชื่อปุ่มลัด */
-    info: { 0: { h: 'เอกสารที่ต้องแนบเมื่อยื่นเบิก', items: [
-      { t: 'แบบฟอร์มการเบิกค่าเล่าเรียนบุตร', note: 'กรอกและพิมพ์จากระบบได้ทันที (พิมพ์หน้า-หลัง)', go: ['edu', 2], btn: 'กรอกแบบฟอร์ม' },
-      { t: 'ใบเสร็จรับเงิน', note: '(ฉบับจริงเท่านั้น)', warn: 'หากสูญหายต้องแจ้งความ' },
-      { t: 'ใบประกาศอัตราค่าธรรมเนียม', note: 'ขอได้ที่ทางโรงเรียน - มหาวิทยาลัย (ฉบับสำเนา)' }
-    ] } } },
+  /* หน้าเบิกค่าเล่าเรียนบุตร: แสดงเนื้อหาทั้งหมดในหน้าเดียว (js/eduinfo.js) — eduform = หน้ากรอกใบเบิกออนไลน์ (ไม่แสดงในเมนู) */
+  { id: 'edu',  t: 'สวัสดิการเบิกค่าเล่าเรียนบุตร', i: 'edu', view: 'eduinfo', desc: 'เอกสารประกอบ / อัตราการเบิก / แบบฟอร์ม' },
+  { id: 'eduform', parent: 'edu', hide: true, t: 'กรอกใบเบิกค่าเล่าเรียนบุตรออนไลน์', i: 'edu', view: 'edu' },
   { id: 'med',  t: 'สวัสดิการค่ารักษาพยาบาล', i: 'med', sub: ['เปิดสิทธิรักษาพยาบาล', 'ระเบียบ', 'แบบฟอร์มเบิกค่ารักษาพยาบาล', 'คำแนะนำ'],
     /* file = ไฟล์แบบฟอร์มในโฟลเดอร์ forms บน GitHub (มีปุ่ม ดู/พิมพ์ และ ดาวน์โหลด)   dl = ชื่อไฟล์ตอนดาวน์โหลด   tip = หมายเหตุ (กรอบสีเขียว) */
     info: { 2: { h: 'แบบฟอร์มเบิกค่ารักษาพยาบาล — ดาวน์โหลดและพิมพ์', items: [
@@ -179,7 +175,8 @@ const menuById = id => MENUS.find(m => m.id === id);
 function renderNav() {
   $('#nav').innerHTML = MENUS.map(m => {
     if (m.g) return `<div class="mg">${esc(m.g)}</div>`;
-    const on = CUR.id === m.id && (!m.sub || CUR.s === null), op = OPEN.has(m.id);
+    if (m.hide) return '';
+    const on = (CUR.id === m.id || (menuById(CUR.id) || {}).parent === m.id) && (!m.sub || CUR.s === null), op = OPEN.has(m.id);
     const label = m.act && ADMIN ? 'ออกจากโหมดผู้ดูแล' : m.t;
     let h = `<button class="mi${on ? ' on' : ''}${op ? ' open' : ''}" data-m="${m.id}"${m.sub ? ` aria-expanded="${op}"` : ''}>${icon(m.i)}<span>${esc(label)}</span>${m.sub ? CHEV : ''}</button>`;
     if (m.sub && op) h += `<div class="msub">${m.sub.map((s, i) => `<button data-m="${m.id}" data-s="${i}" class="${CUR.id === m.id && CUR.s === i ? 'on' : ''}">${esc(s)}</button>`).join('')}</div>`;
@@ -208,7 +205,7 @@ function go(id, s = null) {
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go, g.dataset.sub === undefined ? null : +g.dataset.sub); });
 
 /* ---------- ค้นหาเมนู ---------- */
-const IDX = MENUS.filter(m => m.t && !m.act).flatMap(m => [{ m, s: null, l: m.t, p: '' }, ...(m.sub || []).map((x, i) => ({ m, s: i, l: x, p: m.t }))]);
+const IDX = MENUS.filter(m => m.t && !m.act && !m.hide).flatMap(m => [{ m, s: null, l: m.t, p: '' }, ...(m.sub || []).map((x, i) => ({ m, s: i, l: x, p: m.t }))]);
 $('#q').addEventListener('input', e => {
   const v = e.target.value.trim(), ul = $('#qres');
   if (!v) { ul.hidden = true; return; }
@@ -251,7 +248,7 @@ $('#allBtn').onclick = () => DOCK.matches ? showDock(document.body.classList.con
 function renderTop() {
   document.querySelectorAll('.tnav [data-top]').forEach(b => {
     const k = b.dataset.top;
-    const on = k === 'home' ? CUR.id === 'home' : k === 'edu' ? (CUR.id === 'edu' && CUR.s === 2) : (CUR.id !== 'home' && !(CUR.id === 'edu' && CUR.s === 2));
+    const on = k === 'home' ? CUR.id === 'home' : k === 'edu' ? /^edu/.test(CUR.id) : (CUR.id !== 'home' && !/^edu/.test(CUR.id));
     b.classList.toggle('on', on);
   });
 }
@@ -520,7 +517,7 @@ let DOCIDX = null;
 /* แบบฟอร์มที่เก็บในโฟลเดอร์ forms (จาก info ใน MENUS) ให้ค้นหาเจอด้วย */
 const STATIC_DOCS = MENUS.filter(m => m.info).flatMap(m => Object.entries(m.info).flatMap(([s, inf]) => inf.items.filter(x => x.file)
   .map(x => ({ id: 'static:' + x.file, key: m.id + ':' + s, name: x.t + ' — ' + (x.note || ''), type: 'PDF', link: x.file, fileId: '' }))));
-$('#fs').innerHTML += MENUS.filter(m => m.t && !m.act && m.id !== 'home').map(m => `<option value="${m.id}">${esc(m.t)}</option>`).join('');
+$('#fs').innerHTML += MENUS.filter(m => m.t && !m.act && !m.hide && m.id !== 'home').map(m => `<option value="${m.id}">${esc(m.t)}</option>`).join('');
 async function loadDocIndex() { if (DOCIDX && !window.__docDirty) return; window.__docDirty = false; try { DOCIDX = await serverQuiet('getAllDocs'); } catch (err) { DOCIDX = []; } DOCIDX = DOCIDX.concat(STATIC_DOCS); doFind(); }
 function doFind() {
   const q = $('#fq').value.trim(), cat = $('#fs').value, box = $('#fres');
@@ -541,8 +538,8 @@ $('#fgo').onclick = () => { loadDocIndex(); doFind(); };
 /* ---------- สวัสดิการของเรา: การ์ดไอคอนจากรายการเมนู (เพิ่มเมนูใน MENUS แล้วการ์ดขึ้นเอง) ---------- */
 function renderTiles() {
   const box = $('#wfTiles'); if (!box) return;
-  box.innerHTML = MENUS.filter(m => m.t && !m.act && m.id !== 'home').map((m, i) => {
-    const sub = m.sub ? m.sub.slice(0, 2).join(' / ') + (m.sub.length > 2 ? ' …' : '') : 'เอกสารและแบบฟอร์ม';
+  box.innerHTML = MENUS.filter(m => m.t && !m.act && !m.hide && m.id !== 'home').map((m, i) => {
+    const sub = m.desc ? m.desc : m.sub ? m.sub.slice(0, 2).join(' / ') + (m.sub.length > 2 ? ' …' : '') : 'เอกสารและแบบฟอร์ม';
     return `<button class="wtile${i % 2 ? ' gold' : ''}" data-go="${m.id}"><span class="wic">${icon(m.i, 24)}</span><b>${esc(m.t)}</b><small>${esc(sub)}</small></button>`;
   }).join('');
 }
@@ -636,13 +633,19 @@ $('#docList').addEventListener('click', async e => {
     try { DOCS = await server('deleteDoc', ADMIN.token, dl.dataset.docDel); window.__docDirty = true; renderDocs(); toast('ลบแล้ว'); } catch (err) {}
   }
 });
-$('#docAdd').onclick = () => {
-  const link = isLinkPage();
-  $('#docMTitle').textContent = 'เพิ่ม' + (link ? 'ลิงก์' : 'เอกสาร') + ' — ' + (SUB || MENU.t);
-  $('#docN').value = ''; $('#docF').value = ''; $('#docL').value = ''; $('#docErr').textContent = '';
+/* หน้าต่างเพิ่มเอกสาร: openDocModal(รหัสที่เก็บ, หัวข้อหน้าต่าง, เป็นลิงก์?, ทำอะไรต่อเมื่อบันทึกแล้ว, ชื่อเริ่มต้น) */
+let DOC_TGT = null;
+window.openDocModal = (key, title, link, done, name) => {
+  DOC_TGT = { key, done };
+  $('#docMTitle').textContent = title;
+  $('#docN').value = name || ''; $('#docF').value = ''; $('#docL').value = ''; $('#docErr').textContent = '';
   document.querySelector(`input[name="docSrc"][value="${link ? 'link' : 'file'}"]`).checked = true;
   $('#docFileBox').hidden = link; $('#docLinkBox').hidden = !link;
   showModal('#mDoc');
+};
+$('#docAdd').onclick = () => {
+  const link = isLinkPage();
+  openDocModal(KEY, 'เพิ่ม' + (link ? 'ลิงก์' : 'เอกสาร') + ' — ' + (SUB || MENU.t), link, r => { DOCS = r; renderDocs(); });
 };
 $('#docSave').onclick = async () => {
   const name = $('#docN').value.trim();
@@ -656,7 +659,7 @@ $('#docSave').onclick = async () => {
     link = $('#docL').value.trim();
     if (!/^https?:\/\//.test(link)) { $('#docErr').textContent = 'กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://'; return; }
   }
-  try { DOCS = await server('addDoc', ADMIN.token, KEY, { name, link }, file); window.__docDirty = true; hideModal('#mDoc'); renderDocs(); toast('บันทึกแล้ว'); } catch (err) {}
+  try { const r = await server('addDoc', ADMIN.token, DOC_TGT.key, { name, link }, file); window.__docDirty = true; hideModal('#mDoc'); DOC_TGT.done(r); toast('บันทึกแล้ว'); } catch (err) {}
 };
 } catch (e) { showErr('หน้าเอกสาร', e); }
 
