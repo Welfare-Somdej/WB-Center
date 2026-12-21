@@ -22,7 +22,13 @@ const MENUS = [
       { t: 'ไฟล์ที่ 2 : สำหรับบุคลากรเกษียณ', note: 'แบบคำขอการมีสิทธิรับเงินค่ารักษาพยาบาล ของสภากาชาดไทย (เจ้าหน้าที่บำนาญ)', file: 'forms/medical-claim-retiree.pdf', dl: 'แบบฟอร์มเบิกค่ารักษาพยาบาล_บุคลากรเกษียณ.pdf',
         tip: 'หมายเหตุ : สามารถฝากส่งเอกสารได้ที่ งานสวัสดิการและสิทธิประโยชน์ ชั้น 4 อาคารอนุสรณ์ ๑๐๐ ปี ในวันและเวลาราชการ' }
     ] } } },
-  { id: 'dis',  t: 'เงินช่วยเหลือภัยพิบัติ', i: 'storm', sub: ['ระเบียบ', 'ตัวอย่าง', 'ใบสำคัญรับเงิน', 'ใบสำคัญจ่ายเงิน'] },
+  /* view: 'one' = แสดงทุกหัวข้อในหน้าเดียว (js/onepage.js)   sec = หัวข้อ { t: ชื่อ, d: คำอธิบาย, i: ไอคอน rule/eye/in/out/doc }   note = หมายเหตุ */
+  { id: 'dis',  t: 'เงินช่วยเหลือภัยพิบัติ', i: 'storm', view: 'one', sec: [
+      { t: 'ระเบียบ', d: 'หลักเกณฑ์การให้เงินช่วยเหลือ', i: 'rule' },
+      { t: 'ตัวอย่าง', d: 'ตัวอย่างการกรอกเอกสาร ดูก่อนกรอกจริง', i: 'eye' },
+      { t: 'ใบสำคัญรับเงิน', d: 'ดาวน์โหลดหรือพิมพ์ แล้วกรอกให้ครบถ้วน', i: 'in' },
+      { t: 'ใบสำคัญจ่ายเงิน', d: 'ดาวน์โหลดหรือพิมพ์ แล้วกรอกให้ครบถ้วน', i: 'out' }
+    ] },
   { id: 'fam',  t: 'เงินช่วยครอบครัวเจ้าหน้าที่ถึงแก่กรรม', i: 'heart', sub: ['ระเบียบ', 'ตัวอย่าง', 'ใบสำคัญรับเงิน', 'ใบสำคัญจ่ายเงิน'] },
   { id: 'ghb',  t: 'หนังสือรับรอง ธอส.', i: 'house', sub: ['ลิงก์'] },
   { id: 'pvd',  t: 'กองทุนสำรองเลี้ยงชีพ', i: 'fund', sub: ['ระเบียบ', 'การเปลี่ยนแปลงกองทุนฯ', 'การเปลี่ยนแปลงผู้รับผลประโยชน์'] },
@@ -205,7 +211,7 @@ function go(id, s = null) {
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go, g.dataset.sub === undefined ? null : +g.dataset.sub); });
 
 /* ---------- ค้นหาเมนู ---------- */
-const IDX = MENUS.filter(m => m.t && !m.act && !m.hide).flatMap(m => [{ m, s: null, l: m.t, p: '' }, ...(m.sub || []).map((x, i) => ({ m, s: i, l: x, p: m.t }))]);
+const IDX = MENUS.filter(m => m.t && !m.act && !m.hide).flatMap(m => [{ m, s: null, l: m.t, p: '' }, ...(m.sub || []).map((x, i) => ({ m, s: i, l: x, p: m.t })), ...(m.sec || []).map(x => ({ m, s: null, l: x.t, p: m.t }))]);
 $('#q').addEventListener('input', e => {
   const v = e.target.value.trim(), ul = $('#qres');
   if (!v) { ul.hidden = true; return; }
@@ -528,7 +534,7 @@ function doFind() {
   if (!menus.length && !docs.length) { box.innerHTML = `<div class="fnone">${DOCIDX ? 'ไม่พบเอกสารหรือเมนูที่ค้นหา' : 'กำลังโหลดรายการเอกสาร...'}</div>`; return; }
   box.innerHTML = menus.map(x => `<button class="fchip" data-go="${x.m.id}"${x.s !== null ? ` data-sub="${x.s}"` : ''}>${esc(x.l)}${x.p ? ` <small>· ${esc(x.p)}</small>` : ''}</button>`).join('')
     + docs.map(d => { const m = menuById(d.key.split(':')[0]); const si = d.key.split(':')[1]; const url = d.fileId ? MEDIA.view(d.fileId) : d.link;
-      return `<a class="fdoc" href="${esc(url)}" target="_blank" rel="noopener"><span class="fi">${fileIcon(d.type)}</span><span><b>${esc(d.name)}</b><small>${esc(m ? m.t : '')}${m && m.sub && si !== '-' ? ' › ' + esc(m.sub[+si]) : ''}</small></span></a>`; }).join('');
+      return `<a class="fdoc" href="${esc(url)}" target="_blank" rel="noopener"><span class="fi">${fileIcon(d.type)}</span><span><b>${esc(d.name)}</b><small>${esc(m ? m.t : '')}${m && (m.sub || m.sec) && si !== '-' ? ' › ' + esc(m.sub ? m.sub[+si] : (m.sec[+si] || {}).t) : ''}</small></span></a>`; }).join('');
 }
 $('#fq').addEventListener('input', doFind); $('#fs').addEventListener('change', doFind);
 $('#fq').addEventListener('focus', loadDocIndex);
@@ -539,7 +545,7 @@ $('#fgo').onclick = () => { loadDocIndex(); doFind(); };
 function renderTiles() {
   const box = $('#wfTiles'); if (!box) return;
   box.innerHTML = MENUS.filter(m => m.t && !m.act && !m.hide && m.id !== 'home').map((m, i) => {
-    const sub = m.desc ? m.desc : m.sub ? m.sub.slice(0, 2).join(' / ') + (m.sub.length > 2 ? ' …' : '') : 'เอกสารและแบบฟอร์ม';
+    const sub = m.desc ? m.desc : m.sec ? m.sec.map(x => x.t).join(' / ') : m.sub ? m.sub.slice(0, 2).join(' / ') + (m.sub.length > 2 ? ' …' : '') : 'เอกสารและแบบฟอร์ม';
     return `<button class="wtile${i % 2 ? ' gold' : ''}" data-go="${m.id}"><span class="wic">${icon(m.i, 24)}</span><b>${esc(m.t)}</b><small>${esc(sub)}</small></button>`;
   }).join('');
 }
