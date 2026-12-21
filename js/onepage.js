@@ -16,16 +16,17 @@ const OP_IC = {
 const opIc = (k, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${OP_IC[k] || OP_IC.doc}</svg>`;
 const opView = d => d.fileId ? MEDIA.view(d.fileId) : d.link;
 const opDl = d => d.fileId ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(d.fileId)}` : d.link;
+const OP_COLORS = ['#2e8b6a', '#b08a42', '#3d6fb6', '#c0504d', '#7a5cb0', '#2b8a9e'];   // สีของแต่ละขั้น (วนซ้ำ)
 let OPM = null, OPL = [], opLoading = false;
 
 function opFiles(i) {
-  if (opLoading) return '<div class="ei-file skel" style="height:62px"></div>';
+  if (opLoading) return '<div class="op-f skel" style="height:56px"></div>';
   const list = OPL[i] || [];
-  let h = list.map(d => `<div class="ei-file"><span class="ei-fic">${fileIcon(d.type)}</span><b>${esc(d.name)}</b><span class="ei-fbtn">
+  let h = list.map(d => `<div class="op-f"><span class="ei-fic">${fileIcon(d.type)}</span><b>${esc(d.name)}</b><span class="ei-fbtn">
       <a class="btn sm" href="${esc(opView(d))}" target="_blank" rel="noopener">${opIc('print', 17)} ดู / พิมพ์</a>
       ${d.type !== 'LINK' ? `<a class="btn sm pri" href="${esc(opDl(d))}" target="_blank" rel="noopener">${opIc('dl', 17)} ดาวน์โหลด</a>` : ''}
       ${ADMIN ? `<button class="btn sm" data-op-rep="${i}:${esc(d.id)}">เปลี่ยนไฟล์</button><button class="btn sm del" data-op-del="${i}:${esc(d.id)}">ลบ</button>` : ''}</span></div>`).join('');
-  if (!list.length) h = `<div class="ei-nofile">${ADMIN ? 'ยังไม่มีไฟล์ — กด “+ แนบไฟล์”' : 'ผู้ดูแลระบบจะแนบไฟล์เร็ว ๆ นี้'}</div>`;
+  if (!list.length) h = `<div class="ei-nofile op-none">${ADMIN ? 'ยังไม่มีไฟล์ — กด “+ แนบไฟล์”' : 'ผู้ดูแลระบบจะแนบไฟล์เร็ว ๆ นี้'}</div>`;
   if (ADMIN) h += `<button class="btn sm pri ei-add" data-op-add="${i}">+ แนบไฟล์</button>`;
   return h;
 }
@@ -35,9 +36,11 @@ function renderOne() {
   $('#opTitle').textContent = m.t;
   $('#opDesc').textContent = m.lead || 'ระเบียบ ตัวอย่าง และแบบฟอร์มทั้งหมด อยู่ในหน้านี้ — กด “ดู / พิมพ์” หรือ “ดาวน์โหลด”';
   $('#opJump').innerHTML = m.sec.map((s, i) => `<button data-jump="#opSec${i}"><i>${i + 1}</i>${esc(s.t)}</button>`).join('');
-  $('#opSecs').innerHTML = m.sec.map((s, i) => `<section class="ei-box in op-sec" id="opSec${i}">
-      <div class="ei-bh"><span class="ei-no">${i + 1}</span><div><h2>${esc(s.t)}</h2>${s.d ? `<p>${esc(s.d)}</p>` : ''}</div><span class="op-ic">${opIc(s.i)}</span></div>
-      <div class="ei-files">${opFiles(i)}</div></section>`).join('');
+  /* แบบขั้นตอนตามลำดับ (Timeline): วงกลมเลข + เส้นเชื่อม + การ์ดของแต่ละหัวข้อ */
+  $('#opSecs').style.setProperty('--grad', `linear-gradient(${m.sec.map((s, i) => OP_COLORS[i % OP_COLORS.length]).join(',')})`);
+  $('#opSecs').innerHTML = m.sec.map((s, i) => `<section class="op-st" id="opSec${i}" style="--c:${OP_COLORS[i % OP_COLORS.length]}">
+      <span class="op-nd">${i + 1}</span>
+      <div class="op-card"><div class="op-h"><h2>${esc(s.t)}</h2>${s.d ? `<small>${esc(s.d)}</small>` : ''}</div>${opFiles(i)}</div></section>`).join('');
   const n = $('#opNote'); n.hidden = !(m.note && m.note.length);
   if (m.note) $('#opNoteL').innerHTML = m.note.map(x => `<li>${esc(x)}</li>`).join('');
 }
