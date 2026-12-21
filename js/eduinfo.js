@@ -4,7 +4,10 @@
  * ===================================================================== */
 try {
 /* ไฟล์แบบฟอร์มที่ผู้ดูแลแนบ เก็บในชีต "เอกสาร" ด้วยรหัสนี้ */
-const EDU_KEY = 'edu:0';
+const EFILES = {
+  form: { key: 'edu:0',  t: 'แบบฟอร์มการเบิกค่าเล่าเรียนบุตร', list: [] },
+  ex:   { key: 'edu:ex', t: 'ตัวอย่างการกรอกแบบฟอร์ม', list: [] }
+};
 /* อัตราการเบิกค่าเล่าเรียนบุตร (ตามกรมบัญชีกลาง) — ลำดับตัวเลข: [รัฐบาล, เอกชน-รับเงินอุดหนุน, เอกชน-ไม่รับเงินอุดหนุน] */
 const EDU_TYPES = ['รัฐบาล', 'เอกชน-รับเงินอุดหนุน', 'เอกชน-ไม่รับเงินอุดหนุน'];
 const EDU_RATES = [
@@ -14,11 +17,15 @@ const EDU_RATES = [
   { lv: 'ม.4-ม.6',    ic: '🔬', r: [2400, 1600, 8100] }
 ];
 const EDU_UNI = 25000;   // ปริญญาตรี เบิกได้ไม่เกิน (บาท ต่อปี)
-const EDU_NOTE = 'กรณีที่เขียนผิด สามารถลบและแก้ไขได้ โดยต้องเซ็นชื่อกำกับทุกครั้ง';
+const EDU_NOTE = [   // หมายเหตุ (1 บรรทัด = 1 ข้อ)
+  'กรณีที่เขียนผิด สามารถลบและแก้ไขได้ โดยต้องเซ็นชื่อกำกับทุกครั้ง',
+  'การเบิกค่าเล่าเรียนบุตรตัดรอบวันที่ 27 ของทุกเดือน',
+  'นำส่งเอกสารด้วยตนเองที่ งานสวัสดิการและสิทธิประโยชน์ ฝ่ายทรัพยากรบุคคล ชั้น 4 อาคารอนุสรณ์ ๑๐๐ ปี'
+];
 
 const money = n => Number(n).toLocaleString('en-US');
 const MAXR = Math.max(...EDU_RATES.flatMap(x => x.r));
-let EF = [], efLoading = false, efType = -1, efSeen = false;
+let efLoading = false, efType = -1, efSeen = false;
 
 const IC = {
   form: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9.5 12h6M9.5 15h6M9.5 18h4"/>',
@@ -33,14 +40,16 @@ const ic = (k, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" f
 const viewUrl = d => d.fileId ? MEDIA.view(d.fileId) : d.link;
 const dlUrl = d => d.fileId ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(d.fileId)}` : d.link;
 
-function filesHTML() {
+/* รายการไฟล์ของแต่ละช่อง: form = แบบฟอร์ม, ex = ตัวอย่างการกรอกแบบฟอร์ม */
+function filesHTML(g) {
   if (efLoading) return '<div class="ei-file skel" style="height:62px"></div>';
-  let h = EF.map(d => `<div class="ei-file"><span class="ei-fic">${fileIcon(d.type)}</span><b>${esc(d.name)}</b><span class="ei-fbtn">
+  const list = EFILES[g].list;
+  let h = list.map(d => `<div class="ei-file"><span class="ei-fic">${fileIcon(d.type)}</span><b>${esc(d.name)}</b><span class="ei-fbtn">
       <a class="btn sm" href="${esc(viewUrl(d))}" target="_blank" rel="noopener">${ic('print', 17)} ดู / พิมพ์</a>
       ${d.type !== 'LINK' ? `<a class="btn sm pri" href="${esc(dlUrl(d))}" target="_blank" rel="noopener">${ic('dl', 17)} ดาวน์โหลด</a>` : ''}
-      ${ADMIN ? `<button class="btn sm del" data-ef-del="${esc(d.id)}">ลบ</button>` : ''}</span></div>`).join('');
-  if (!EF.length) h = `<div class="ei-nofile">${ADMIN ? 'ยังไม่มีไฟล์ — กด “+ แนบไฟล์แบบฟอร์ม”' : 'ผู้ดูแลระบบจะแนบไฟล์แบบฟอร์มเร็ว ๆ นี้'}</div>`;
-  if (ADMIN) h += '<button class="btn sm pri ei-add" id="efAdd">+ แนบไฟล์แบบฟอร์ม</button>';
+      ${ADMIN ? `<button class="btn sm" data-ef-rep="${g}:${esc(d.id)}">เปลี่ยนไฟล์</button><button class="btn sm del" data-ef-del="${g}:${esc(d.id)}">ลบ</button>` : ''}</span></div>`).join('');
+  if (!list.length) h = `<div class="ei-nofile">${ADMIN ? 'ยังไม่มีไฟล์ — กด “+ แนบไฟล์”' : 'ผู้ดูแลระบบจะแนบไฟล์เร็ว ๆ นี้'}</div>`;
+  if (ADMIN) h += `<button class="btn sm pri ei-add" data-ef-add="${g}">+ แนบไฟล์</button>`;
   return h;
 }
 function rateHTML() {
@@ -50,7 +59,8 @@ function rateHTML() {
 }
 function renderEduInfo() {
   const v = $('#view-eduinfo'); if (!v) return;
-  $('#efFiles').innerHTML = filesHTML();
+  $('#efFiles').innerHTML = filesHTML('form');
+  $('#efEx').innerHTML = filesHTML('ex');
   $('#efRates').innerHTML = rateHTML();
   $('#efUni').textContent = money(EDU_UNI);
   if (efSeen) v.querySelectorAll('.ei-rate').forEach(e => e.classList.add('seen'));
@@ -75,7 +85,7 @@ VIEW_HOOKS.eduinfo = async () => {
   const v = $('#view-eduinfo');
   v.querySelectorAll('.ei-box').forEach(b => { b.classList.remove('in', 'seen'); io ? io.observe(b) : b.classList.add('in'); });
   if (!io) countUp();
-  try { EF = await serverQuiet('getDocs', EDU_KEY); } catch (err) { EF = []; }
+  await Promise.all(Object.values(EFILES).map(async f => { try { f.list = await serverQuiet('getDocs', f.key); } catch (err) { f.list = []; } }));
   efLoading = false; renderEduInfo();
 };
 ROLE_HOOKS.push(() => { if (!$('#view-eduinfo').hidden) renderEduInfo(); });
@@ -90,13 +100,22 @@ $('#efChips').addEventListener('click', e => {
   });
 });
 $('#view-eduinfo').addEventListener('click', async e => {
-  if (e.target.closest('#efAdd')) { openDocModal(EDU_KEY, 'แนบไฟล์แบบฟอร์มการเบิกค่าเล่าเรียนบุตร', false, r => { EF = r; renderEduInfo(); }, 'แบบฟอร์มการเบิกค่าเล่าเรียนบุตร'); return; }
-  const dl = e.target.closest('[data-ef-del]');
+  const add = e.target.closest('[data-ef-add]'), rep = e.target.closest('[data-ef-rep]'), dl = e.target.closest('[data-ef-del]');
+  if (add) { const f = EFILES[add.dataset.efAdd]; openDocModal(f.key, 'แนบไฟล์ — ' + f.t, false, r => { f.list = r; renderEduInfo(); }, f.t); return; }
+  if (rep) {   // เปลี่ยนไฟล์ = แนบไฟล์ใหม่ แล้วลบไฟล์เดิม
+    const [g, id] = rep.dataset.efRep.split(':'), f = EFILES[g], old = f.list.find(x => x.id === id);
+    openDocModal(f.key, 'เปลี่ยนไฟล์ — ' + f.t, false, async r => {
+      f.list = r; renderEduInfo();
+      try { f.list = await server('deleteDoc', ADMIN.token, id); renderEduInfo(); } catch (err) {}
+    }, old ? old.name : f.t);
+    return;
+  }
   if (dl && await ask('ลบไฟล์นี้?', 'ไฟล์จะถูกลบออกจากหน้านี้ และย้ายไปถังขยะใน Google Drive', 'ลบ')) {
-    try { EF = await server('deleteDoc', ADMIN.token, dl.dataset.efDel); window.__docDirty = true; renderEduInfo(); toast('ลบแล้ว'); } catch (err) {}
+    const [g, id] = dl.dataset.efDel.split(':');
+    try { EFILES[g].list = await server('deleteDoc', ADMIN.token, id); window.__docDirty = true; renderEduInfo(); toast('ลบแล้ว'); } catch (err) {}
   }
   const j = e.target.closest('[data-jump]');
   if (j) $(j.dataset.jump).scrollIntoView({ behavior: reduceMotionG() ? 'auto' : 'smooth', block: 'start' });
 });
-$('#efNote').textContent = EDU_NOTE;
+$('#efNote').innerHTML = EDU_NOTE.map(x => `<li>${esc(x)}</li>`).join('');
 } catch (e) { showErr('หน้าเบิกค่าเล่าเรียนบุตร', e); }
